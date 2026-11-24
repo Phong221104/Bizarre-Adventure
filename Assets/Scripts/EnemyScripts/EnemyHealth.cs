@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public abstract class EnemyHealth : MonoBehaviour
@@ -6,20 +7,19 @@ public abstract class EnemyHealth : MonoBehaviour
     [SerializeField] protected int maxHealth = 5;
     [SerializeField] protected int contactDamage = 1;
 
-    [SerializeField] private GameObject goldPrefab;
-    [SerializeField] private int minGoldDrop;
-    [SerializeField] private int maxGoldDrop;
-
     [SerializeField] protected int currentHealth;
     [SerializeField] protected bool isDead;
+
     public System.Action OnDeath;
 
     protected Animator animator;
+    private ItemDrop itemDrop;
 
     protected virtual void Awake()
     {
         currentHealth = maxHealth;
         animator = GetComponent<Animator>();
+        itemDrop = GetComponent<ItemDrop>();
     }
 
     public virtual void TakeDamage(int damage)
@@ -37,32 +37,14 @@ public abstract class EnemyHealth : MonoBehaviour
         }
     }
 
-    private void DropGold()
-    {
-        if (goldPrefab == null || maxGoldDrop <= 0)
-            return;
-
-        int goldAmount = Random.Range(minGoldDrop, maxGoldDrop + 1);
-
-        for (int i = 0; i < goldAmount; i++)
-        {
-            Vector3 randomOffset = new Vector3(
-                Random.Range(-0.3f, 0.3f),
-                Random.Range(-0.3f, 0.3f),
-                0f
-            );
-
-            Instantiate(goldPrefab, transform.position + randomOffset, Quaternion.identity);
-        }
-    }
-
     protected virtual void Die()
     {
         if (isDead)
             return;
 
         isDead = true;
-        DropGold();
+
+        itemDrop?.DropItems();
         OnDeath?.Invoke();
 
         animator.SetTrigger("Die");

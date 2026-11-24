@@ -30,6 +30,7 @@ public class Weapon : MonoBehaviour
 
     [Header("Shooting")]
     [SerializeField] private float fireRate;
+    [SerializeField] private float manaCost;
     [SerializeField] private Transform firePointRight;
     [SerializeField] private Transform firePointLeft;
     [SerializeField] private Vector2 mousePos;
@@ -62,6 +63,7 @@ public class Weapon : MonoBehaviour
     private PlayerMovement playerMovement;
     private SpriteRenderer weaponSprite;
     private SpriteRenderer swordSprite;
+    private PlayerStatus playerStatus;
 
     private Vector3 defaultLocalPosition;
     private Vector3 recoilTargetPosition;
@@ -103,14 +105,11 @@ public class Weapon : MonoBehaviour
         if (cam == null)
             cam = FindAnyObjectByType<Camera>();
 
-        playerMovement =
-            GetComponentInParent<PlayerMovement>();
+        playerMovement = GetComponentInParent<PlayerMovement>();
+        weaponSprite = GetComponent<SpriteRenderer>();
+        playerStatus = GetComponentInParent<PlayerStatus>();
 
-        weaponSprite =
-            GetComponent<SpriteRenderer>();
-
-        defaultLocalPosition =
-            transform.localPosition;
+        defaultLocalPosition = transform.localPosition;
 
         isMelee =
             weaponID == WeaponID.KnightBurden ||
@@ -119,8 +118,7 @@ public class Weapon : MonoBehaviour
 
         if (isMelee && meleeSprite != null)
         {
-            swordSprite =
-                meleeSprite.GetComponent<SpriteRenderer>();
+            swordSprite = meleeSprite.GetComponent<SpriteRenderer>();
         }
 
         currentMeleeAngle = startAngle;
@@ -237,6 +235,7 @@ public class Weapon : MonoBehaviour
             swordSprite.sortingOrder = order;
     }
 
+
     private void Shoot()
     {
         if (Time.time < nextFireTime)
@@ -248,6 +247,9 @@ public class Weapon : MonoBehaviour
         if (isMelee)
         {
             if (isSwinging || meleeSprite == null)
+                return;
+
+            if (playerStatus == null || !playerStatus.UseMana(manaCost))
                 return;
 
             nextFireTime =
@@ -267,6 +269,9 @@ public class Weapon : MonoBehaviour
         if (firePoint == null ||
             bulletPrefab == null ||
             BulletPoolManager.Instance == null)
+            return;
+
+        if (playerStatus == null || !playerStatus.UseMana(manaCost))
             return;
 
         nextFireTime =
@@ -293,6 +298,7 @@ public class Weapon : MonoBehaviour
 
         StartRecoil();
     }
+
 
     private IEnumerator Swing()
     {

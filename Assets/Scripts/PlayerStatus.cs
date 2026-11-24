@@ -1,44 +1,97 @@
-﻿using System.Collections;
+﻿
+using System.Collections;
 using UnityEngine;
 
 public class PlayerStatus : MonoBehaviour
 {
     [Header("Health")]
-    [SerializeField] private int maxHealth = 100;
+    [SerializeField] private int maxHealth = 5;
     [SerializeField] private int currentHealth;
 
-    [Header("Health Regeneration")]
-    [SerializeField] private float regenerationDelay = 5f;
-    [SerializeField] private float regenerationInterval = 1f;
-    [SerializeField] private int regenerationAmount = 1;
+    [Header("Armor")]
+    [SerializeField] private int maxArmor = 5;
+    [SerializeField] private int currentArmor;
+    [SerializeField] private float armorRegenerationDelay = 5f;
+    [SerializeField] private float armorRegenerationInterval = 1f;
+    [SerializeField] private int armorRegenerationAmount = 1;
+
+    [Header("Mana")]
+    [SerializeField] private int maxMana = 200;
+    [SerializeField] private int currentMana;
+    [SerializeField] private float manaRegenerationInterval = 5f;
+    [SerializeField] private int manaRegenerationAmount = 10;
+
+    [Header("Speed Buff")]
+    public bool SpeedBuff;
+    [SerializeField] private float baseSpeed = 4f;
+    [SerializeField] private float speedBuffMultiplier = 1.25f;
+
+    [Header("Mana Regeneration")]
+    public bool ManaRegen;
 
     [Header("Toxin Debuff")]
-    [SerializeField] private float toxinDamageMultiplier = 1.25f;
+    [SerializeField] private float toxinDamageMultiplier = 2f;
     [SerializeField] private float toxinDuration = 4f;
 
     private bool isDead;
     private bool isToxinActive;
+    private bool isSpeedBuffApplied;
 
     private Animator animator;
+    private PlayerMovement playerMovement;
+
     private Coroutine toxinCoroutine;
-    private Coroutine regenerationCoroutine;
+    private Coroutine armorRegenerationCoroutine;
+    private Coroutine manaRegenerationCoroutine;
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
+
+    public int CurrentArmor => currentArmor;
+    public int MaxArmor => maxArmor;
+
+    public int CurrentMana => currentMana;
+    public int MaxMana => maxMana;
+
     public bool IsDead => isDead;
     public bool IsToxinActive => isToxinActive;
 
     private void Awake()
     {
         currentHealth = maxHealth;
+        currentArmor = 4;
+        currentMana = maxMana;
 
         animator = GetComponent<Animator>();
+        playerMovement = GetComponent<PlayerMovement>();
+    }
+
+    private void Update()
+    {
+        if (SpeedBuff && !isSpeedBuffApplied)
+        {
+            playerMovement.speed *= speedBuffMultiplier;
+            isSpeedBuffApplied = true;
+        }
+
+        if (ManaRegen && manaRegenerationCoroutine == null && currentMana < maxMana && !isDead)
+        {
+            manaRegenerationCoroutine = StartCoroutine(ManaRegenerationRoutine());
+        }
     }
 
     public void TakeDamage(int damage)
     {
-        if (isDead)
+        if (isDead || damage <= 0)
             return;
+
+        if (currentArmor > 0)
+        {
+            currentArmor--;
+            StartArmorRegeneration();
+            Hurt();
+            return;
+        }
 
         int finalDamage = damage;
 
@@ -59,13 +112,45 @@ public class PlayerStatus : MonoBehaviour
         }
 
         Hurt();
+        StartArmorRegeneration();
+    }
 
-        if (regenerationCoroutine != null)
+    public bool UseMana(float amount)
+    {
+        if (isDead || amount < 0)
+            return false;
+
+        int manaAmount = Mathf.CeilToInt(amount);
+
+        if (currentMana < manaAmount)
+            return false;
+
+        currentMana -= manaAmount;
+
+        return true;
+    }
+
+    private IEnumerator ManaRegenerationRoutine()
+    {
+        while (!isDead && ManaRegen && currentMana < maxMana)
         {
-            StopCoroutine(regenerationCoroutine);
+            yield return new WaitForSeconds(manaRegenerationInterval);
+
+            if (!ManaRegen || isDead)
+                break;
+
+            currentMana = Mathf.Min(
+                currentMana + manaRegenerationAmount,
+                maxMana
+            );
         }
 
-        regenerationCoroutine = StartCoroutine(RegenerationRoutine());
+        manaRegenerationCoroutine = null;
+    }
+
+    public void RestoreMana(int amount)
+    {
+        currentMana = Mathf.Min(currentMana + amount, maxMana);
     }
 
     private void Hurt()
@@ -96,24 +181,58 @@ public class PlayerStatus : MonoBehaviour
         toxinCoroutine = null;
     }
 
-    private IEnumerator RegenerationRoutine()
+    private void StartArmorRegeneration()
     {
-        yield return new WaitForSeconds(regenerationDelay);
-
-        while (!isDead && currentHealth < maxHealth)
+        if (armorRegenerationCoroutine != null)
         {
-            yield return new WaitForSeconds(regenerationInterval);
-
-            if (currentHealth < maxHealth)
-            {
-                currentHealth = Mathf.Min(
-                    currentHealth + regenerationAmount,
-                    maxHealth
-                );
-            }
+            StopCoroutine(armorRegenerationCoroutine);
         }
 
-        regenerationCoroutine = null;
+        armorRegenerationCoroutine =
+            StartCoroutine(ArmorRegenerationRoutine());
+    }
+
+    private IEnumerator ArmorRegenerationRoutine()
+    {
+        yield return new WaitForSeconds(armorRegenerationDelay);
+
+        while (!isDead && currentArmor < maxArmor)
+        {
+            currentArmor = Mathf.Min(
+                currentArmor + armorRegenerationAmount,
+                maxArmor
+            );
+
+            if (currentArmor >= maxArmor)
+                break;
+
+            yield return new WaitForSeconds(
+                armorRegenerationInterval
+            );
+        }
+
+        armorRegenerationCoroutine = null;
+    }
+
+    public void RestoreHealth(int amount)
+    {
+        currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
+    }
+
+    public void IncreaseMaxHealth(int amount)
+    {
+        maxHealth += amount;
+        currentHealth += amount;
+    }
+
+    public void ActivateSpeedBuff()
+    {
+        SpeedBuff = true;
+    }
+
+    public void ActivateManaRegen()
+    {
+        ManaRegen = true;
     }
 
     private void Die()
@@ -123,10 +242,22 @@ public class PlayerStatus : MonoBehaviour
 
         isDead = true;
 
-        if (regenerationCoroutine != null)
+        if (armorRegenerationCoroutine != null)
         {
-            StopCoroutine(regenerationCoroutine);
-            regenerationCoroutine = null;
+            StopCoroutine(armorRegenerationCoroutine);
+            armorRegenerationCoroutine = null;
+        }
+
+        if (toxinCoroutine != null)
+        {
+            StopCoroutine(toxinCoroutine);
+            toxinCoroutine = null;
+        }
+
+        if (manaRegenerationCoroutine != null)
+        {
+            StopCoroutine(manaRegenerationCoroutine);
+            manaRegenerationCoroutine = null;
         }
 
         animator.SetTrigger("Die");

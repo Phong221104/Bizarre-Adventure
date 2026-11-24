@@ -40,10 +40,10 @@ public class ECBullet : MonoBehaviour
         if (collision.CompareTag("Player"))
         {
             collision.GetComponent<PlayerStatus>().TakeDamage(damage);
-        }
 
-        GameObject effect = Instantiate(hitEffect, transform.position, Quaternion.identity);
-        Destroy(effect, 0.7f);
-        Destroy(gameObject);
+            GameObject effect = Instantiate(hitEffect, transform.position, Quaternion.identity);
+            Destroy(effect, 0.7f);
+            Destroy(gameObject);
+        }
     }
 }

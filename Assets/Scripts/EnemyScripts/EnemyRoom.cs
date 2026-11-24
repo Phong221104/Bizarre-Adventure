@@ -1,8 +1,10 @@
+using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
 public class EnemyRoom : MonoBehaviour
 {
+    public event Action OnRoomCleared;
     [System.Serializable]
     public class EnemySpawn
     {
@@ -126,5 +128,7 @@ public class EnemyRoom : MonoBehaviour
 
         if (portal != null)
             portal.SetActive(true);
+
+        OnRoomCleared?.Invoke();
     }
 }
