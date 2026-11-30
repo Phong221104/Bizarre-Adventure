@@ -52,6 +52,12 @@ public class CompanionManager : MonoBehaviour
             companionPositions[index].position,
             companionPositions[index].rotation
         );
+
+        CompanionMovement movement =
+            activeCompanions[index].GetComponent<CompanionMovement>();
+
+        if (movement != null)
+            movement.Initialize(companionPositions[index]);
     }
 
     public void DespawnAll()

@@ -4,34 +4,46 @@ using UnityEngine;
 public class ThornSlimeHealth : EnemyHealth
 {
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Material onDamageMat;
     [SerializeField] private float flashTime = 0.08f;
     [SerializeField] private int damage = 1;
 
-    private Color originalColor;
+    private Material originalMat;
+    private Coroutine flashRoutine;
+    private WaitForSeconds flashWait;
 
     protected override void Awake()
     {
         base.Awake();
 
         if (spriteRenderer == null)
-            spriteRenderer = GetComponent<SpriteRenderer>();
+            spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
-        originalColor = spriteRenderer.color;
+        if (spriteRenderer != null)
+            originalMat = spriteRenderer.sharedMaterial;
+
+        flashWait = new WaitForSeconds(flashTime);
     }
 
     protected override void PlayHurtEffect()
     {
-        StopAllCoroutines();
-        StartCoroutine(FlashWhite());
+        if (spriteRenderer == null || onDamageMat == null)
+            return;
+
+        if (flashRoutine != null)
+            StopCoroutine(flashRoutine);
+
+        flashRoutine = StartCoroutine(FlashWhite());
     }
 
     private IEnumerator FlashWhite()
     {
-        spriteRenderer.color = Color.white;
+        spriteRenderer.sharedMaterial = onDamageMat;
 
-        yield return new WaitForSeconds(flashTime);
+        yield return flashWait;
 
-        spriteRenderer.color = originalColor;
+        spriteRenderer.sharedMaterial = originalMat;
+        flashRoutine = null;
     }
 
     protected override void OnCollisionEnter2D(

@@ -15,6 +15,11 @@ public class PlayerStatus : MonoBehaviour
     [SerializeField] private float armorRegenerationInterval = 1f;
     [SerializeField] private int armorRegenerationAmount = 1;
 
+    [Header("Invincibility")]
+    [SerializeField] private float invincibleTime = 0.5f;
+
+    private float lastDamageTime = -Mathf.Infinity;
+
     [Header("Mana")]
     [SerializeField] private int maxMana = 200;
     [SerializeField] private int currentMana;
@@ -59,7 +64,7 @@ public class PlayerStatus : MonoBehaviour
     private void Awake()
     {
         currentHealth = maxHealth;
-        currentArmor = 4;
+        currentArmor = maxArmor;
         currentMana = maxMana;
 
         animator = GetComponent<Animator>();
@@ -85,9 +90,14 @@ public class PlayerStatus : MonoBehaviour
         if (isDead || damage <= 0)
             return;
 
+        if (Time.time < lastDamageTime + invincibleTime)
+            return;
+
+        lastDamageTime = Time.time;
+
         if (currentArmor > 0)
         {
-            currentArmor--;
+            currentArmor = Mathf.Max(0, currentArmor - damage);
             StartArmorRegeneration();
             Hurt();
             return;

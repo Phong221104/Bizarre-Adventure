@@ -4,13 +4,16 @@ using UnityEngine;
 public class RuinGuardHealth : EnemyHealth
 {
     [Header("Hurt")]
-    [SerializeField] private float hurtFlashTime = 0.05f;
+    [SerializeField] private Material onDamageMat;
+    [SerializeField] private float hurtFlashTime = 0.1f;
 
     [Header("Death")]
     [SerializeField] private float destroyDelay = 4f;
 
     private SpriteRenderer spriteRenderer;
+    private Material originalMat;
     private Coroutine hurtCoroutine;
+    private WaitForSeconds flashWait;
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
@@ -19,12 +22,17 @@ public class RuinGuardHealth : EnemyHealth
     {
         base.Awake();
 
-        spriteRenderer = GetComponent<SpriteRenderer>();
+        spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        if (spriteRenderer != null)
+            originalMat = spriteRenderer.sharedMaterial;
+
+        flashWait = new WaitForSeconds(hurtFlashTime);
     }
 
     protected override void PlayHurtEffect()
     {
-        if (isDead)
+        if (isDead || spriteRenderer == null || onDamageMat == null)
             return;
 
         if (hurtCoroutine != null)
@@ -35,19 +43,14 @@ public class RuinGuardHealth : EnemyHealth
 
     private IEnumerator HurtFlash()
     {
-        if (spriteRenderer == null)
-            yield break;
+        spriteRenderer.sharedMaterial = onDamageMat;
 
-        Color originalColor = spriteRenderer.color;
-
-        spriteRenderer.color = Color.white;
-
-        yield return new WaitForSeconds(hurtFlashTime);
+        yield return flashWait;
 
         if (spriteRenderer != null)
-        {
-            spriteRenderer.color = originalColor;
-        }
+            spriteRenderer.sharedMaterial = originalMat;
+
+        hurtCoroutine = null;
     }
 
     protected override void Die()

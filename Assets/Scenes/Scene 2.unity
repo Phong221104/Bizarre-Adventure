@@ -195,7 +195,7 @@ GameObject:
   - component: {fileID: 142047078}
   - component: {fileID: 142047077}
   - component: {fileID: 142047076}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Room4Gate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2521,7 +2521,7 @@ GameObject:
   - component: {fileID: 1149636865}
   - component: {fileID: 1149636864}
   - component: {fileID: 1149636863}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Room2Gate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3434,7 +3434,7 @@ GameObject:
   - component: {fileID: 1268860877}
   - component: {fileID: 1268860876}
   - component: {fileID: 1268860875}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Room1Gate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4718,7 +4718,7 @@ GameObject:
   - component: {fileID: 1362431572}
   - component: {fileID: 1362431571}
   - component: {fileID: 1362431570}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Room5Gate
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10126,7 +10126,7 @@ GameObject:
   - component: {fileID: 1664073744}
   - component: {fileID: 1664073743}
   - component: {fileID: 1664073742}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Room3Gate
   m_TagString: Untagged
   m_Icon: {fileID: 0}

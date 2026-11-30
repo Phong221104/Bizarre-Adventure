@@ -196,5 +196,8 @@ MonoBehaviour:
   speed: 16
   lifeTime: 4
   damage: 80
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 128
   hitEffectPrefab: {fileID: 0}
   hitEffectLifeTime: 0

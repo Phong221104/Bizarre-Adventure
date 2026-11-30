@@ -7,6 +7,9 @@ public class ArcherArrow : MonoBehaviour
     [SerializeField] private float lifeTime;
     [SerializeField] private int damage;
 
+    [SerializeField] private LayerMask obstacleLayer;
+
+
     private Rigidbody2D rb;
     private bool hasHit;
 
@@ -35,15 +38,19 @@ public class ArcherArrow : MonoBehaviour
         if (hasHit)
             return;
 
-        EnemyHealth enemy = collision.GetComponentInParent<EnemyHealth>();
+        if (((1 << collision.gameObject.layer) & obstacleLayer) != 0)
+        {
+            hasHit = true;
+            Destroy(gameObject);
+            return;
+        }
 
+        EnemyHealth enemy = collision.GetComponentInParent<EnemyHealth>();
         if (enemy == null)
             return;
 
         hasHit = true;
-
         enemy.TakeDamage(damage);
-
         Destroy(gameObject);
     }
 }

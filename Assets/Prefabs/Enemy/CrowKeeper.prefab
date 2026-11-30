@@ -85,9 +85,9 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingLayerID: 1810198627
+  m_SortingLayer: 2
+  m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3311723394428876002, guid: 9f4e674fa3e73cb409d0082510170942, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -258,7 +258,7 @@ MonoBehaviour:
   isDead: 0
   spriteRenderer: {fileID: 1710936820347762397}
   onDamageMat: {fileID: 2100000, guid: 5db50d8eee2e66e4c851b691ab88635e, type: 2}
-  flashTime: 0.08
+  flashTime: 0.05
 --- !u!114 &-8744595688059739910
 MonoBehaviour:
   m_ObjectHideFlags: 0

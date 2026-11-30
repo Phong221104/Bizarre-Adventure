@@ -8,6 +8,16 @@ public class CompanionShop : MonoBehaviour
 
     private bool purchased;
 
+    private void Awake()
+    {
+        Debug.Log("CompanionShop đã Awake: " + gameObject.name);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log("Trigger Enter: " + collision.name);
+    }
+
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (purchased)
@@ -16,8 +26,12 @@ public class CompanionShop : MonoBehaviour
         if (collision.GetComponentInParent<PlayerStatus>() == null)
             return;
 
+        Debug.Log("Đã phát hiện Player");
+
         if (!Input.GetKeyDown(KeyCode.F))
             return;
+
+        Debug.Log("Đã nhấn F");
 
         CompanionManager companionManager =
             collision.GetComponentInParent<CompanionManager>();
@@ -25,14 +39,14 @@ public class CompanionShop : MonoBehaviour
         GoldManager goldManager =
             collision.GetComponentInParent<GoldManager>();
 
+        Debug.Log("CompanionManager: " + companionManager);
+        Debug.Log("GoldManager: " + goldManager);
+
         if (companionManager == null || goldManager == null)
             return;
 
-        if (companionManager.HasCompanion(companionID))
-        {
-            Debug.Log("Bạn đã sở hữu Companion này!");
-            return;
-        }
+        Debug.Log("Companion ID: " + companionID);
+        Debug.Log("Has Companion: " + companionManager.HasCompanion(companionID));
 
         if (!goldManager.CanAfford(price))
         {
@@ -40,14 +54,18 @@ public class CompanionShop : MonoBehaviour
             return;
         }
 
+        Debug.Log("Đủ vàng");
+
         if (!companionManager.TryUnlockCompanion(companionID))
+        {
+            Debug.Log("TryUnlockCompanion thất bại!");
             return;
+        }
+
+        Debug.Log("Spawn Companion thành công");
 
         goldManager.Spend(price);
-
         purchased = true;
-
-        Debug.Log("Mua thành công: " + companionID);
 
         Destroy(gameObject);
     }
