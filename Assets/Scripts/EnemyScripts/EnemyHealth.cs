@@ -1,4 +1,4 @@
-
+using System;
 using UnityEngine;
 
 public abstract class EnemyHealth : MonoBehaviour
@@ -9,6 +9,12 @@ public abstract class EnemyHealth : MonoBehaviour
 
     [SerializeField] protected int currentHealth;
     [SerializeField] protected bool isDead;
+
+    public event Action<int, int> HealthChanged;
+
+    public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
+    public bool IsDead => isDead;
 
     [Header("Hurt Flash")]
     [SerializeField] private float hurtFlashTime = 0.1f;
@@ -45,10 +51,20 @@ public abstract class EnemyHealth : MonoBehaviour
 
     public virtual void TakeDamage(int damage)
     {
-        if (isDead)
+        if (isDead || damage <= 0)
             return;
 
-        currentHealth -= damage;
+        int oldHealth = currentHealth;
+
+        currentHealth = Mathf.Max(
+            currentHealth - damage,
+            0
+        );
+
+        HealthChanged?.Invoke(
+            oldHealth,
+            currentHealth
+        );
 
         PlayHurtEffect();
 

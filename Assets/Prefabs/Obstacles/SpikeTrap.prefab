@@ -174,5 +174,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8b29b6a4b799bf40b1a0145df5587c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  attackInterval: 5
+  attackInterval: 4
   damage: 1

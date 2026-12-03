@@ -1,8 +1,11 @@
+using System;
 using UnityEngine;
 
 public class GoldManager : MonoBehaviour
 {
     [SerializeField] private int gold;
+
+    public event Action<int, int> GoldChanged;
 
     public int Gold => gold;
 
@@ -13,13 +16,21 @@ public class GoldManager : MonoBehaviour
 
     public bool Spend(int amount)
     {
-        if (amount < 0)
+        if (amount <= 0)
             return false;
 
         if (gold < amount)
             return false;
 
+        int oldGold = gold;
+
         gold -= amount;
+
+        GoldChanged?.Invoke(
+            oldGold,
+            gold
+        );
+
         return true;
     }
 
@@ -28,6 +39,13 @@ public class GoldManager : MonoBehaviour
         if (amount <= 0)
             return;
 
+        int oldGold = gold;
+
         gold += amount;
+
+        GoldChanged?.Invoke(
+            oldGold,
+            gold
+        );
     }
 }

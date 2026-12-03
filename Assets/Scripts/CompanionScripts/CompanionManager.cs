@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class CompanionManager : MonoBehaviour
 {
@@ -10,6 +11,26 @@ public class CompanionManager : MonoBehaviour
 
     private bool[] ownedCompanions = new bool[3];
     private GameObject[] activeCompanions = new GameObject[3];
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += OnSceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        for (int i = 0; i < activeCompanions.Length; i++)
+        {
+            activeCompanions[i] = null;
+        }
+
+        SpawnOwnedCompanions();
+    }
 
     public bool HasCompanion(CompanionID id)
     {
@@ -44,8 +65,17 @@ public class CompanionManager : MonoBehaviour
 
     private void SpawnCompanion(int index)
     {
-        if (activeCompanions[index] != null)
+        if (companionPrefabs[index] == null ||
+            companionPositions[index] == null)
+        {
             return;
+        }
+
+        if (activeCompanions[index] != null)
+        {
+            Destroy(activeCompanions[index]);
+            activeCompanions[index] = null;
+        }
 
         activeCompanions[index] = Instantiate(
             companionPrefabs[index],
@@ -57,7 +87,9 @@ public class CompanionManager : MonoBehaviour
             activeCompanions[index].GetComponent<CompanionMovement>();
 
         if (movement != null)
+        {
             movement.Initialize(companionPositions[index]);
+        }
     }
 
     public void DespawnAll()
