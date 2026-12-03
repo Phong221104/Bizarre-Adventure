@@ -491,6 +491,7 @@ public class RuinGuardAI : MonoBehaviour
 
     private void StartPunch()
     {
+        FacePlayer();
         isAttacking = true;
 
         rb.linearVelocity = Vector2.zero;
@@ -502,6 +503,7 @@ public class RuinGuardAI : MonoBehaviour
 
     public void SpawnPunchProjectiles()
     {
+        FacePlayer();
         if (punchProjectilePrefab == null)
             return;
 
@@ -592,6 +594,7 @@ public class RuinGuardAI : MonoBehaviour
 
     private void StartShoot()
     {
+        FacePlayer();
         isAttacking = true;
 
         rb.linearVelocity = Vector2.zero;
@@ -603,6 +606,7 @@ public class RuinGuardAI : MonoBehaviour
 
     public void SpawnShootProjectile()
     {
+        FacePlayer();
         if (shootProjectilePrefab == null)
             return;
 
@@ -653,6 +657,7 @@ public class RuinGuardAI : MonoBehaviour
 
     private void StartToxinRelease()
     {
+        FacePlayer();
         isAttacking = true;
 
         canToxin = false;
@@ -831,27 +836,48 @@ public class RuinGuardAI : MonoBehaviour
 
     private void HandleFlip()
     {
-        if (rb.linearVelocity.x < -0.01f &&
-            isFacingRight)
+        switch (currentState)
         {
-            Flip();
+            case States.Walk:
+                // Đang đi: quay theo hướng di chuyển như cũ
+                if (rb.linearVelocity.x < -0.01f && isFacingRight)
+                    Flip();
+                else if (rb.linearVelocity.x > 0.01f && !isFacingRight)
+                    Flip();
+                break;
+
+            case States.Idle:
+                // Đứng chờ: luôn quay mặt về Player
+                FacePlayer();
+                break;
+
+                // Wake, Punch, Shoot, ToxinRelease, Buff, Death:
+                // không tự flip ở đây (hướng đã chốt lúc bắt đầu hành động)
         }
-        else if (rb.linearVelocity.x > 0.01f &&
-                 !isFacingRight)
-        {
+    }
+
+    private void FacePlayer()
+    {
+        if (target == null)
+            return;
+
+        float dx = target.position.x - transform.position.x;
+
+        if (Mathf.Abs(dx) < 0.05f)
+            return;
+
+        bool shouldFaceRight = dx > 0f;
+
+        if (shouldFaceRight != isFacingRight)
             Flip();
-        }
     }
 
     private void Flip()
     {
         isFacingRight = !isFacingRight;
 
-        Vector3 scale =
-            transform.localScale;
-
+        Vector3 scale = transform.localScale;
         scale.x *= -1f;
-
         transform.localScale = scale;
     }
 

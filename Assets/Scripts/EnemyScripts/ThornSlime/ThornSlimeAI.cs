@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using Pathfinding;
 using UnityEngine;
 
@@ -6,7 +6,6 @@ public class ThornSlimeAI : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Transform target;
-    [SerializeField] private Vector3 projectileSpawnPoint;
     [SerializeField] private GameObject thornProjectilePrefab;
 
     [Header("Movement")]
@@ -23,10 +22,15 @@ public class ThornSlimeAI : MonoBehaviour
     [SerializeField] private float maxIdleTime;
 
     [Header("Jump")]
-    [SerializeField] private float jumpDuration;
+    [Tooltip("Timeout an toàn cho Jump. Phải >= độ dài clip Jump.")]
+    [SerializeField] private float jumpDuration = 1.5f;
+    [SerializeField] private Collider2D bodyCollider;
 
     [Header("Attack")]
-    [SerializeField] private float projectileDelay;
+    [Tooltip("Timeout an toàn cho Attack. Phải > thời gian event + 1s bắn gai.")]
+    [SerializeField] private float attackTimeout = 4f;
+    [SerializeField] private float projectileInterval = 0.5f;
+    [SerializeField] private int projectileCount = 3;
 
     private Path path;
     private Seeker seeker;
@@ -42,6 +46,11 @@ public class ThornSlimeAI : MonoBehaviour
     private bool isJumping;
     private bool isAttacking;
 
+    private Coroutine actionCoroutine;
+    private Coroutine projectileCoroutine;
+
+    private int nextDecideFrame;
+
     public enum States
     {
         Walk,
@@ -53,25 +62,47 @@ public class ThornSlimeAI : MonoBehaviour
     [SerializeField] private States currentState;
     [SerializeField] private States previousState;
 
+    #region Unity Callbacks
+
     private void Awake()
     {
         seeker = GetComponent<Seeker>();
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
+
+        if (bodyCollider == null)
+            bodyCollider = GetComponent<Collider2D>();
     }
 
     private void Start()
     {
-        target = GameObject.FindGameObjectWithTag("Player").transform;
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+            target = player.transform;
 
-        InvokeRepeating(
-            nameof(UpdatePath),
-            0f,
-            0.5f
-        );
+        InvokeRepeating(nameof(UpdatePath), 0f, 0.5f);
 
         currentState = States.Walk;
         previousState = currentState;
+    }
+
+    private void OnDisable()
+    {
+        // Coroutine tự dừng khi object bị disable, nên phải reset thủ công
+        // để lần enable sau không bị kẹt isActionRunning = true.
+        actionCoroutine = null;
+        projectileCoroutine = null;
+        isJumping = false;
+        isAttacking = false;
+        isActionRunning = false;
+
+        EnableCollider();
+
+        if (animator != null)
+        {
+            animator.SetBool("Jump", false);
+            animator.SetBool("Attack", false);
+        }
     }
 
     private void Update()
@@ -83,15 +114,14 @@ public class ThornSlimeAI : MonoBehaviour
 
         if (currentState != previousState)
         {
-            HandleStateTransition(
-                currentState,
-                previousState
-            );
-
+            HandleStateTransition(currentState, previousState);
             previousState = currentState;
         }
 
         if (isActionRunning)
+            return;
+
+        if (Time.frameCount < nextDecideFrame)
             return;
 
         DecideNextAction();
@@ -113,19 +143,60 @@ public class ThornSlimeAI : MonoBehaviour
         Walk();
     }
 
+    #endregion
+
+    #region Action Core
+
+    private void ForceEndAction()
+    {
+        ResetActionState();
+
+        // Chờ 2 frame để Animator thấy Jump/Attack = false rồi mới chọn hành động tiếp
+        nextDecideFrame = Time.frameCount + 2;
+        isActionRunning = false;
+    }
+
+    private void ResetActionState()
+    {
+        if (actionCoroutine != null)
+            StopCoroutine(actionCoroutine);
+
+        if (projectileCoroutine != null)
+            StopCoroutine(projectileCoroutine);
+
+        actionCoroutine = null;
+        projectileCoroutine = null;
+
+        isJumping = false;
+        isAttacking = false;
+
+        animator.SetBool("Jump", false);
+        animator.SetBool("Attack", false);
+
+        EnableCollider();
+        rb.linearVelocity = Vector2.zero;
+    }
+
+    private void BeginAction(States state, IEnumerator routine)
+    {
+        ResetActionState(); // đảm bảo không có gì chồng lên nhau
+
+        currentState = state;
+        isActionRunning = true;
+        actionCoroutine = StartCoroutine(routine);
+    }
+
+    #endregion
+
+    #region Decision
+
     private void DecideNextAction()
     {
-        isActionRunning = true;
-        float distance = Vector2.Distance(
-            transform.position,
-            target.position
-        );
+        float distance = Vector2.Distance(transform.position, target.position);
 
         if (distance > jumpDistance)
         {
-            currentState = States.Walk;
-
-            StartWalk();
+            BeginAction(States.Walk, WalkRoutine());
             return;
         }
 
@@ -143,21 +214,11 @@ public class ThornSlimeAI : MonoBehaviour
         float roll = Random.Range(0f, 100f);
 
         if (roll < 50f)
-        {
-            currentState = States.Walk;
-            StartWalk();
-        }
-
+            BeginAction(States.Walk, WalkRoutine());
         else if (roll < 80f)
-        {
-            currentState = States.Idle;
-            StartIdle();
-        }
+            BeginAction(States.Idle, IdleRoutine());
         else
-        {
-            currentState = States.Jump;
-            StartJump();
-        }
+            BeginAction(States.Jump, JumpRoutine());
     }
 
     private void DecideInAttackRange()
@@ -165,52 +226,25 @@ public class ThornSlimeAI : MonoBehaviour
         float roll = Random.Range(0f, 100f);
 
         if (roll < 40f)
-        {
-            currentState = States.Attack;
-            StartAttack();
-        }
+            BeginAction(States.Attack, AttackRoutine());
         else if (roll < 70f)
-        {
-            currentState = States.Walk;
-            StartWalk();
-        }
+            BeginAction(States.Walk, WalkRoutine());
         else
-        {
-            currentState = States.Idle;
-            StartIdle();
-        }
+            BeginAction(States.Idle, IdleRoutine());
     }
 
-    private void StartWalk()
-    {
-        StartCoroutine(WalkRoutine());
-    }
+    #endregion
 
-    private void StartIdle()
-    {
-        StartCoroutine(IdleRoutine());
-    }
-
-    private void StartJump()
-    {
-        StartCoroutine(JumpRoutine());
-    }
-
-    private void StartAttack()
-    {
-        StartCoroutine(AttackRoutine());
-    }
+    #region Walk
 
     private IEnumerator WalkRoutine()
     {
-        float duration = Random.Range(
-            minWalkTime,
-            maxWalkTime
-        );
-
+        float duration = Random.Range(minWalkTime, maxWalkTime);
         yield return new WaitForSeconds(duration);
 
-        isActionRunning = false;
+        actionCoroutine = null;
+        if (currentState == States.Walk)
+            isActionRunning = false;
     }
 
     private void Walk()
@@ -224,10 +258,7 @@ public class ThornSlimeAI : MonoBehaviour
             return;
         }
 
-        float distance = Vector2.Distance(
-            rb.position,
-            path.vectorPath[currentWaypoint]
-        );
+        float distance = Vector2.Distance(rb.position, path.vectorPath[currentWaypoint]);
 
         if (distance < nextWaypointDistance)
         {
@@ -241,55 +272,55 @@ public class ThornSlimeAI : MonoBehaviour
         }
 
         Vector2 direction =
-            ((Vector2)path.vectorPath[currentWaypoint]
-            - rb.position).normalized;
+            ((Vector2)path.vectorPath[currentWaypoint] - rb.position).normalized;
 
-        rb.linearVelocity =
-            direction * walkSpeed;
+        rb.linearVelocity = direction * walkSpeed;
     }
+
+    #endregion
+
+    #region Idle
 
     private IEnumerator IdleRoutine()
     {
         rb.linearVelocity = Vector2.zero;
 
-        float duration = Random.Range(
-            minIdleTime,
-            maxIdleTime
-        );
-
+        float duration = Random.Range(minIdleTime, maxIdleTime);
         yield return new WaitForSeconds(duration);
 
-        isActionRunning = false;
+        actionCoroutine = null;
+        if (currentState == States.Idle)
+            isActionRunning = false;
     }
+
+    #endregion
+
+    #region Jump
 
     private IEnumerator JumpRoutine()
     {
         isJumping = true;
-
         rb.linearVelocity = Vector2.zero;
-
         animator.SetBool("Jump", true);
 
-        while (isJumping)
+        float timeout = jumpDuration > 0f ? jumpDuration : 2f;
+        float timer = 0f;
+
+        while (isJumping && timer < timeout)
         {
-            if (path != null &&
-                currentWaypoint < path.vectorPath.Count)
+            timer += Time.fixedDeltaTime;
+
+            if (path != null && currentWaypoint < path.vectorPath.Count)
             {
-                float distance = Vector2.Distance(
-                    rb.position,
-                    path.vectorPath[currentWaypoint]
-                );
+                float distance = Vector2.Distance(rb.position, path.vectorPath[currentWaypoint]);
 
                 if (distance < nextWaypointDistance)
-                {
                     currentWaypoint++;
-                }
 
                 if (currentWaypoint < path.vectorPath.Count)
                 {
                     Vector2 direction =
-                        ((Vector2)path.vectorPath[currentWaypoint]
-                        - rb.position).normalized;
+                        ((Vector2)path.vectorPath[currentWaypoint] - rb.position).normalized;
 
                     rb.linearVelocity = direction * jumpSpeed;
                 }
@@ -297,73 +328,94 @@ public class ThornSlimeAI : MonoBehaviour
 
             yield return new WaitForFixedUpdate();
         }
+
+        // Event không tới (hoặc hết giờ) -> tự kết thúc.
+        actionCoroutine = null;
+        ForceEndAction();
+    }
+
+    public void DisableCollider()
+    {
+        if (!isJumping) return; // bỏ qua event muộn/thừa
+
+        if (bodyCollider != null)
+            bodyCollider.enabled = false;
+    }
+
+    public void EnableCollider()
+    {
+        if (bodyCollider != null)
+            bodyCollider.enabled = true;
     }
 
     public void CancelJumpAnimation()
     {
-        animator.SetBool("Jump", false);
-
-        isJumping = false;
-        isActionRunning = false;
-
-        rb.linearVelocity = Vector2.zero;
+        if (!isJumping) return;
+        ForceEndAction();
     }
+
+    #endregion
+
+    #region Attack
 
     private IEnumerator AttackRoutine()
     {
-        isActionRunning = true;
         isAttacking = true;
-
         rb.linearVelocity = Vector2.zero;
-
         animator.SetBool("Attack", true);
 
-        yield return null;
+        float timer = 0f;
+        while (isAttacking && timer < attackTimeout)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        actionCoroutine = null;
+        ForceEndAction();
     }
+
     public void StartProjectileSequence()
     {
-        StartCoroutine(ProjectileSequence());
+        if (!isAttacking || projectileCoroutine != null) return;
+
+        projectileCoroutine = StartCoroutine(ProjectileSequence());
     }
 
     private IEnumerator ProjectileSequence()
     {
-        for (int i = 0; i < 3; i++)
+        for (int i = 0; i < projectileCount; i++)
         {
             SpawnThornProjectile();
 
-            if (i < 2)
-            {
-                yield return new WaitForSeconds(0.5f);
-            }
+            if (i < projectileCount - 1)
+                yield return new WaitForSeconds(projectileInterval);
         }
 
+        projectileCoroutine = null;
         FinishAttack();
     }
 
     public void SpawnThornProjectile()
     {
-        projectileSpawnPoint = target.position;
-        if (thornProjectilePrefab == null ||
-            projectileSpawnPoint == null)
+        if (target == null || thornProjectilePrefab == null)
             return;
 
-        if (target == null)
-            return;
-
-        Instantiate(
-            thornProjectilePrefab,
-            target.position,
-            Quaternion.identity
-        );
+        Instantiate(thornProjectilePrefab, target.position, Quaternion.identity);
     }
 
     public void FinishAttack()
     {
-        isAttacking = false;
-        isActionRunning = false;
+        if (!isAttacking) return;
 
-        animator.SetBool("Attack", false);
+        if (projectileCoroutine != null) return;
+
+        ForceEndAction();
     }
+
+    #endregion
+
+    #region Pathfinding
 
     private void UpdatePath()
     {
@@ -373,11 +425,7 @@ public class ThornSlimeAI : MonoBehaviour
         if (!seeker.IsDone())
             return;
 
-        seeker.StartPath(
-            rb.position,
-            target.position,
-            OnPathComplete
-        );
+        seeker.StartPath(rb.position, target.position, OnPathComplete);
     }
 
     private void OnPathComplete(Path p)
@@ -389,44 +437,21 @@ public class ThornSlimeAI : MonoBehaviour
         currentWaypoint = 0;
     }
 
-    private void HandleStateTransition(
-        States current,
-        States previous)
+    #endregion
+
+    private void HandleStateTransition(States current, States previous)
     {
-        //switch (current)
-        //{
-        //    case States.Idle:
-        //        animator.SetBool("Walk", false);
-        //        break;
-
-        //    case States.Walk:
-        //        animator.SetBool("Walk", true);
-        //        break;
-
-        //    case States.Attack:
-        //        animator.SetBool("Walk", false);
-        //        break;
-
-        //    case States.Jump:
-        //        animator.SetBool("Walk", false);
-        //        break;
-        //}
+        //
     }
 
     #region Flip
 
     private void HandleFlip()
     {
-        if (rb.linearVelocity.x < -0.01f &&
-            isFacingRight)
-        {
+        if (rb.linearVelocity.x < -0.01f && isFacingRight)
             Flip();
-        }
-        else if (rb.linearVelocity.x > 0.01f &&
-                 !isFacingRight)
-        {
+        else if (rb.linearVelocity.x > 0.01f && !isFacingRight)
             Flip();
-        }
     }
 
     private void Flip()

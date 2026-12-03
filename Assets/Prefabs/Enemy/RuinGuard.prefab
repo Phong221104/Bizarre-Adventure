@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 5728943571137022201}
   m_Layer: 8
   m_Name: ToxinArea
-  m_TagString: Untagged
+  m_TagString: Hazard
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -205,10 +205,10 @@ SpriteRenderer:
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
   m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
+  m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: cfdfddcbad574c243a49f730bd711ee1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -240,7 +240,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!95 &1664502139890939487
 Animator:
   serializedVersion: 7
@@ -489,6 +489,5 @@ MonoBehaviour:
   contactDamage: 1
   currentHealth: 0
   isDead: 0
-  onDamageMat: {fileID: 2100000, guid: 5db50d8eee2e66e4c851b691ab88635e, type: 2}
   hurtFlashTime: 0.05
   destroyDelay: 4

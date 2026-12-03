@@ -9,6 +9,7 @@ TagManager:
   - CameraLimit
   - SpawnPoint
   - Bullet
+  - Hazard
   layers:
   - Default
   - TransparentFX
@@ -52,7 +53,7 @@ TagManager:
   - name: Character
     uniqueID: 1810198627
     locked: 0
-  - name: BorderBottem
+  - name: BorderBottom
     uniqueID: 332509987
     locked: 0
   m_RenderingLayers:

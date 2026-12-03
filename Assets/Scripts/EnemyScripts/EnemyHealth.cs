@@ -10,6 +10,15 @@ public abstract class EnemyHealth : MonoBehaviour
     [SerializeField] protected int currentHealth;
     [SerializeField] protected bool isDead;
 
+    [Header("Hurt Flash")]
+    [SerializeField] private float hurtFlashTime = 0.1f;
+
+    private static readonly int FlashId = Shader.PropertyToID("_FlashAmount");
+
+    private SpriteRenderer[] renderers;
+    private MaterialPropertyBlock mpb;
+    private float flashTimer;
+
     public System.Action OnDeath;
 
     protected Animator animator;
@@ -20,6 +29,18 @@ public abstract class EnemyHealth : MonoBehaviour
         currentHealth = maxHealth;
         animator = GetComponent<Animator>();
         itemDrop = GetComponent<ItemDrop>();
+
+        renderers = GetComponentsInChildren<SpriteRenderer>();
+        mpb = new MaterialPropertyBlock();
+    }
+
+    protected virtual void Update()
+    {
+        if (flashTimer <= 0f) return;
+
+        flashTimer -= Time.deltaTime;
+        if (flashTimer <= 0f)
+            SetFlash(0f);
     }
 
     public virtual void TakeDamage(int damage)
@@ -55,7 +76,23 @@ public abstract class EnemyHealth : MonoBehaviour
         Destroy(gameObject, 0.5f);
     }
 
-    protected abstract void PlayHurtEffect();
+    protected virtual void PlayHurtEffect()
+    {
+        if (isDead) return;
+        flashTimer = hurtFlashTime;
+        SetFlash(1f);
+    }
+
+    private void SetFlash(float amount)
+    {
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            var r = renderers[i];
+            r.GetPropertyBlock(mpb);
+            mpb.SetFloat(FlashId, amount);
+            r.SetPropertyBlock(mpb);
+        }
+    }
 
     protected virtual void OnCollisionEnter2D(Collision2D collision)
     {

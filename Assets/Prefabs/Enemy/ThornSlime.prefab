@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 592758901693063986}
   - component: {fileID: 1531362959131731285}
   - component: {fileID: 4830842149642584142}
+  - component: {fileID: 5414161293688820672}
   m_Layer: 8
   m_Name: ThornSlime
   m_TagString: Untagged
@@ -62,10 +63,10 @@ SpriteRenderer:
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
   m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
+  m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: cfdfddcbad574c243a49f730bd711ee1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -97,7 +98,7 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
+  m_SpriteSortPoint: 1
 --- !u!95 &4603320752659544898
 Animator:
   serializedVersion: 7
@@ -181,8 +182,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.0009114911, y: -0.14063258}
-  m_Size: {x: 1.1116315, y: 0.86669266}
+  m_Offset: {x: -0.00091144396, y: 0.25482064}
+  m_Size: {x: 1.1116319, y: 0.87067044}
   m_Direction: 1
 --- !u!114 &3225907797578258691
 MonoBehaviour:
@@ -225,7 +226,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThornSlimeAI
   target: {fileID: 0}
-  projectileSpawnPoint: {x: 0, y: 0, z: 0}
   thornProjectilePrefab: {fileID: 882471662869182007, guid: 9be6dcd6f6443db4a804fd48ef27ea06, type: 3}
   walkSpeed: 2.5
   jumpSpeed: 4
@@ -235,8 +235,11 @@ MonoBehaviour:
   maxWalkTime: 1.6
   minIdleTime: 1
   maxIdleTime: 2.5
-  jumpDuration: 1
-  projectileDelay: 0.5
+  jumpDuration: 2
+  bodyCollider: {fileID: 0}
+  attackTimeout: 1.4
+  projectileInterval: 0.5
+  projectileCount: 3
   currentState: 0
   previousState: 0
 --- !u!114 &1531362959131731285
@@ -251,13 +254,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 776c68b3b4602454daa6680290e2e278, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThornSlimeHealth
-  maxHealth: 1800
+  maxHealth: 1600
   contactDamage: 1
   currentHealth: 0
   isDead: 0
-  spriteRenderer: {fileID: 0}
-  onDamageMat: {fileID: 2100000, guid: 5db50d8eee2e66e4c851b691ab88635e, type: 2}
-  flashTime: 0.05
+  hurtFlashTime: 0.1
   damage: 1
 --- !u!114 &4830842149642584142
 MonoBehaviour:
@@ -275,5 +276,51 @@ MonoBehaviour:
   minGoldDrop: 4
   maxGoldDrop: 9
   manaPrefab: {fileID: 8950942046715477435, guid: 2c54f6002a73e56419624d51f9424806, type: 3}
-  oneManaChance: 30
-  twoManaChance: 20
+  oneManaChance: 60
+  twoManaChance: 40
+--- !u!61 &5414161293688820672
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3545306403427975447}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.0008087158, y: 0.017682493}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.35}
+    oldSize: {x: 8, y: 8}
+    newSize: {x: 8, y: 8}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.7490872, y: 0.3905592}
+  m_EdgeRadius: 0

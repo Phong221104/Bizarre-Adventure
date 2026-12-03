@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using Pathfinding;
+﻿using Pathfinding;
 using UnityEngine;
 
 public class CrowKeeperAI : MonoBehaviour
@@ -18,21 +17,15 @@ public class CrowKeeperAI : MonoBehaviour
     [Header("Cooldown")]
     [SerializeField] private float teleportCooldown = 8f;
     [SerializeField] private float shootCooldown = 5f;
+    [SerializeField] private float firstTeleportDelay = 6f;
 
-    private bool isFacingRight = true;
+    [Header("Safety")]
+    [Tooltip("Nếu Shoot/Teleport kéo dài quá thời gian này mà animation event chưa gọi, tự kết thúc.")]
+    [SerializeField] private float maxActionDuration = 3f;
 
-    [SerializeField] private bool canTeleport;
-    [SerializeField] private bool canShoot;
+    [Header("Debug (chỉ để xem)")]
     [SerializeField] private bool isTeleporting;
     [SerializeField] private bool isShooting;
-
-    private Path path;
-    private Seeker seeker;
-    private Rigidbody2D rb;
-    private Animator animator;
-
-    private int currentWaypoint;
-    private bool reachedEndOfPath;
 
     public enum States
     {
@@ -41,18 +34,32 @@ public class CrowKeeperAI : MonoBehaviour
         Teleport
     }
 
-    public States currentState;
-    public States previousState;
+    public States currentState = States.Walk;
 
-    private void Awake()
-    {
-        canShoot = true;
-        Invoke("SetTele", 6f);
-    }
+    private bool isFacingRight = true;
+
+    private Path path;
+    private Seeker seeker;
+    private Rigidbody2D rb;
+    private Animator animator;
+
+    private int currentWaypoint;
+
+    private float nextShootTime;
+    private float nextTeleportTime;
+    private float actionStartTime;
+
+    private bool IsBusy => isTeleporting || isShooting;
+    private bool CanShoot => !IsBusy && Time.time >= nextShootTime;
+    private bool CanTeleport => !IsBusy && Time.time >= nextTeleportTime;
 
     private void Start()
     {
-        target = GameObject.FindGameObjectWithTag("Player").transform;
+        if (target == null)
+        {
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null) target = player.transform;
+        }
 
         seeker = GetComponent<Seeker>();
         rb = GetComponent<Rigidbody2D>();
@@ -60,7 +67,10 @@ public class CrowKeeperAI : MonoBehaviour
 
         rb.gravityScale = 0;
 
-        animator.SetBool("Walk", true);
+        nextShootTime = Time.time;
+        nextTeleportTime = Time.time + firstTeleportDelay;
+
+        SetAnim(walk: true, shoot: false, jump: false, land: false);
 
         InvokeRepeating(nameof(UpdatePath), 0f, 0.5f);
     }
@@ -69,22 +79,28 @@ public class CrowKeeperAI : MonoBehaviour
     {
         HandleFlip();
 
-        if (currentState != previousState)
+        if (IsBusy)
         {
-            HandleStatesTransition(currentState, previousState);
-            previousState = currentState;
+            // Watchdog: tránh kẹt vĩnh viễn nếu animation event không được gọi
+            if (Time.time - actionStartTime > maxActionDuration)
+            {
+                Debug.LogWarning($"{name}: action timeout, force end.", this);
+                if (isShooting) EndShoot();
+                if (isTeleporting) EndTeleport();
+            }
+            return;
         }
 
-        if (isTeleporting || isShooting)
+        if (target == null)
             return;
 
-        if (canShoot)
+        if (CanShoot)
         {
-            currentState = States.Shoot;
+            StartShoot();
         }
-        else if (canTeleport)
+        else if (CanTeleport)
         {
-            currentState = States.Teleport;
+            StartTeleport();
         }
         else
         {
@@ -94,51 +110,38 @@ public class CrowKeeperAI : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (IsBusy)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         if (path == null)
             return;
 
         if (currentWaypoint >= path.vectorPath.Count)
         {
-            reachedEndOfPath = true;
             rb.linearVelocity = Vector2.zero;
             return;
         }
 
-        reachedEndOfPath = false;
-
         float distance = Vector2.Distance(rb.position, path.vectorPath[currentWaypoint]);
-
         if (distance < nextWaypointDistance)
         {
             currentWaypoint++;
+            if (currentWaypoint >= path.vectorPath.Count)
+            {
+                rb.linearVelocity = Vector2.zero;
+                return;
+            }
         }
 
-        if (isTeleporting || isShooting)
-            return;
-
-        if (currentState == States.Walk)
-        {
-            Walk();
-        }
-        else if (currentState == States.Teleport && canTeleport)
-        {
-            canTeleport = false;
-            StartCoroutine(Teleport());
-        }
-        else if (currentState == States.Shoot && canShoot)
-        {
-            canShoot = false;
-            StartCoroutine(Shoot());
-        }
-        else
-        {
-            rb.linearVelocity = Vector2.zero;
-        }
+        Walk();
     }
 
     #region Pathfinding
 
-    void UpdatePath()
+    private void UpdatePath()
     {
         if (target == null)
             return;
@@ -149,7 +152,7 @@ public class CrowKeeperAI : MonoBehaviour
         }
     }
 
-    void OnPathComplete(Path p)
+    private void OnPathComplete(Path p)
     {
         if (!p.error)
         {
@@ -160,49 +163,69 @@ public class CrowKeeperAI : MonoBehaviour
 
     #endregion
 
-    void Walk()
+    #region Actions
+
+    private void Walk()
     {
         Vector2 dir = ((Vector2)path.vectorPath[currentWaypoint] - rb.position).normalized;
         rb.linearVelocity = dir * moveSpeed;
     }
 
-    IEnumerator Teleport()
-    {
-        isTeleporting = true;
-
-        rb.linearVelocity = Vector2.zero;
-
-        animator.SetBool("Walk", false);
-        animator.SetBool("Jump", true);
-
-        currentState = States.Walk;
-
-        yield return new WaitForSeconds(teleportCooldown);
-
-        canTeleport = true;
-    }
-
-    IEnumerator Shoot()
+    private void StartShoot()
     {
         isShooting = true;
+        currentState = States.Shoot;
+        actionStartTime = Time.time;
+        nextShootTime = Time.time + shootCooldown;
 
         rb.linearVelocity = Vector2.zero;
-
-        animator.SetBool("Walk", false);
-        animator.SetBool("Shooting", true);
-
-        yield return new WaitForSeconds(shootCooldown);
-
-        canShoot = true;
+        SetAnim(walk: false, shoot: true, jump: false, land: false);
     }
 
-    void SetTele()
+    private void EndShoot()
     {
-        canTeleport = true;
+        isShooting = false;
+        currentState = States.Walk;
+        SetAnim(walk: true, shoot: false, jump: false, land: false);
     }
 
-    void CancelJumpAnimation()
+    private void StartTeleport()
     {
+        isTeleporting = true;
+        currentState = States.Teleport;
+        actionStartTime = Time.time;
+        nextTeleportTime = Time.time + teleportCooldown;
+
+        rb.linearVelocity = Vector2.zero;
+        SetAnim(walk: false, shoot: false, jump: true, land: false);
+    }
+
+    private void EndTeleport()
+    {
+        isTeleporting = false;
+        currentState = States.Walk;
+        SetAnim(walk: true, shoot: false, jump: false, land: false);
+    }
+
+    // Luôn set đủ 4 bool để chúng loại trừ nhau
+    private void SetAnim(bool walk, bool shoot, bool jump, bool land)
+    {
+        animator.SetBool("Walk", walk);
+        animator.SetBool("Shooting", shoot);
+        animator.SetBool("Jump", jump);
+        animator.SetBool("Land", land);
+    }
+
+    #endregion
+
+    #region Animation Events (giữ nguyên tên)
+
+    // Event cuối clip Jump
+    private void CancelJumpAnimation()
+    {
+        if (!isTeleporting || target == null)
+            return;
+
         Vector2 dir = (target.position - transform.position).normalized;
         float distance = Vector2.Distance(target.position, transform.position);
 
@@ -218,64 +241,64 @@ public class CrowKeeperAI : MonoBehaviour
         }
 
         transform.position = targetPos;
+        rb.position = targetPos;
 
-        animator.SetBool("Jump", false);
-        animator.SetBool("Land", true);
+        SetAnim(walk: false, shoot: false, jump: false, land: true);
     }
 
-    void CancelLandAnimation()
+    // Event cuối clip Land
+    private void CancelLandAnimation()
     {
-        isTeleporting = false;
+        if (!isTeleporting)
+            return;
 
-        animator.SetBool("Land", false);
-        animator.SetBool("Walk", true);
+        EndTeleport();
     }
 
-    void CancelShootAnimation()
+    // Event cuối clip Shooting
+    private void CancelShootAnimation()
     {
-        isShooting = false;
+        if (!isShooting)
+            return;
 
-        animator.SetBool("Shooting", false);
-        animator.SetBool("Walk", true);
-
-        currentState = States.Walk;
+        EndShoot();
     }
 
-    void SpawnMagicBullet()
+    // Event giữa clip Shooting
+    private void SpawnMagicBullet()
     {
+        if (!isShooting)
+            return;
+
         Instantiate(magicBulletPrefabs, shootPosition.position, shootPosition.rotation);
     }
 
-    void HandleStatesTransition(States currentState, States previousState)
-    {
-        if (currentState == States.Teleport && previousState == States.Walk)
-        {
-            animator.SetBool("Walk", false);
-            animator.SetBool("Jump", true);
-        }
-
-        if (currentState == States.Shoot && previousState == States.Walk)
-        {
-            animator.SetBool("Walk", false);
-            animator.SetBool("Shooting", true);
-        }
-    }
+    #endregion
 
     #region Flip
 
-    void HandleFlip()
+    private void HandleFlip()
     {
-        if (rb.linearVelocity.x < -0.01f && isFacingRight)
+        bool faceRight;
+
+        if (IsBusy && target != null)
         {
-            Flip();
+            // Đang bắn/teleport: luôn quay mặt về phía Player
+            float dx = target.position.x - transform.position.x;
+            if (Mathf.Abs(dx) < 0.05f) return;   // tránh rung khi đứng thẳng hàng
+            faceRight = dx > 0f;
         }
-        else if (rb.linearVelocity.x > 0.01f && !isFacingRight)
+        else
         {
-            Flip();
+            if (rb.linearVelocity.x < -0.01f) faceRight = false;
+            else if (rb.linearVelocity.x > 0.01f) faceRight = true;
+            else return;
         }
+
+        if (faceRight != isFacingRight) Flip();
     }
 
-    void Flip()
+    private void Flip()
     {
         isFacingRight = !isFacingRight;
 

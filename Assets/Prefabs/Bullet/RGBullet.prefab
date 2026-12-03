@@ -193,7 +193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b75e075615a8c149a0efc0de0a81d18, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  damage: 1
+  damage: 2
   speed: 12
   lifeTime: 5
   target: {fileID: 0}

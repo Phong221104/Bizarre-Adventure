@@ -63,10 +63,10 @@ SpriteRenderer:
   m_SmallMeshCulling: 1
   m_ForceMeshLod: -1
   m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
+  m_RenderingLayerMask: 4294967295
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: cfdfddcbad574c243a49f730bd711ee1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -255,9 +255,7 @@ MonoBehaviour:
   contactDamage: 1
   currentHealth: 0
   isDead: 0
-  spriteRenderer: {fileID: 1082940358870417873}
-  onDamageMat: {fileID: 2100000, guid: 5db50d8eee2e66e4c851b691ab88635e, type: 2}
-  flashTime: 0.05
+  hurtFlashTime: 0.1
 --- !u!114 &2274868527956942844
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,7 +272,7 @@ MonoBehaviour:
   minGoldDrop: 2
   maxGoldDrop: 4
   manaPrefab: {fileID: 8950942046715477435, guid: 2c54f6002a73e56419624d51f9424806, type: 3}
-  oneManaChance: 30
+  oneManaChance: 45
   twoManaChance: 20
 --- !u!1 &4825995336635753694
 GameObject:
