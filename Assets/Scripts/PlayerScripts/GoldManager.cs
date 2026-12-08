@@ -48,4 +48,11 @@ public class GoldManager : MonoBehaviour
             gold
         );
     }
+
+    public void SetGold(int amount)
+    {
+        int oldGold = gold;
+        gold = Mathf.Max(0, amount);
+        GoldChanged?.Invoke(oldGold, gold);
+    }
 }

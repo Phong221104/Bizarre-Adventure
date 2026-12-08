@@ -24,7 +24,7 @@ public class RuinGuardHealth : EnemyHealth
         RuinGuardAI ai = GetComponent<RuinGuardAI>();
         if (ai != null)
             ai.Die();
-
+        
         Animator anim = GetComponentInChildren<Animator>();
         if (anim != null)
         {
@@ -32,6 +32,8 @@ public class RuinGuardHealth : EnemyHealth
             anim.speed = 1f;
             anim.Play("RuinGuard_Death", 0, 0f);
         }
+
+        GameFlowManager.Instance?.ShowVictory();
 
         foreach (Collider2D col in GetComponents<Collider2D>())
             col.enabled = false;

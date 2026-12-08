@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class CompanionManager : MonoBehaviour
@@ -29,6 +29,7 @@ public class CompanionManager : MonoBehaviour
             activeCompanions[i] = null;
         }
 
+        BindPositionsToPlayer();
         SpawnOwnedCompanions();
     }
 
@@ -114,6 +115,29 @@ public class CompanionManager : MonoBehaviour
             {
                 SpawnCompanion(i);
             }
+        }
+    }
+
+    public void RestoreOwned(bool[] owned)
+    {
+        if (owned == null) return;
+
+        for (int i = 0; i < ownedCompanions.Length && i < owned.Length; i++)
+            ownedCompanions[i] = owned[i];
+
+        SpawnOwnedCompanions();   // idempotent — SpawnCompanion tự hủy bản cũ
+    }
+
+    private void BindPositionsToPlayer()
+    {
+        GameObject player = Player.Instance != null ? Player.Instance.gameObject : null;
+        if (player == null) return;
+
+        for (int i = 0; i < companionPositions.Length; i++)
+        {
+            if (companionPositions[i] != null) continue;   // đã gán tay thì giữ
+            Transform t = player.transform.Find("CompanionPosition_" + i);
+            if (t != null) companionPositions[i] = t;
         }
     }
 }

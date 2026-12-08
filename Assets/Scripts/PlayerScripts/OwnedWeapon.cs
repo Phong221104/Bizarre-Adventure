@@ -157,4 +157,13 @@ public class OwnedWeapon : MonoBehaviour
 
         weaponManager.Equip(weapon);
     }
+
+    public void RestoreSlots(WeaponHolder holder, int slot1ID, int slot2ID)
+    {
+        slot1 = slot1ID >= 0 ? holder.GetWeapon((Weapon.WeaponID)slot1ID) : null;
+        slot2 = slot2ID >= 0 ? holder.GetWeapon((Weapon.WeaponID)slot2ID) : null;
+
+        if (slot1 != null) { slot1.Have = true; weaponManager.Equip(slot1); }
+        else if (slot2 != null) { slot2.Have = true; weaponManager.Equip(slot2); }
+    }
 }

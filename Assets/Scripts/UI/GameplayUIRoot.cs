@@ -7,6 +7,8 @@ public class GameplayUIRoot : MonoBehaviour
 
     [SerializeField] private GameObject gameplayHud;
     [SerializeField] private GameObject pauseMenu;
+    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject gameVictoryPanel;
 
     private void Awake()
     {
@@ -26,6 +28,18 @@ public class GameplayUIRoot : MonoBehaviour
         }
     }
 
+    private void Update()
+    {
+        if (!Input.GetKeyDown(KeyCode.Escape)) return;
+
+        bool endScreenShown =
+            (gameOverPanel != null && gameOverPanel.activeSelf) ||
+            (gameVictoryPanel != null && gameVictoryPanel.activeSelf);
+
+        if (!endScreenShown)
+            TogglePauseMenu();
+    }
+
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -41,8 +55,7 @@ public class GameplayUIRoot : MonoBehaviour
         LoadSceneMode mode
     )
     {
-        bool isMainMenu =
-            scene.name == "MainMenu";
+        bool isMainMenu = scene.name == "Main Menu";
 
         if (gameplayHud != null)
         {
@@ -53,6 +66,9 @@ public class GameplayUIRoot : MonoBehaviour
         {
             pauseMenu.SetActive(false);
         }
+
+        if (gameOverPanel != null) gameOverPanel.SetActive(false);
+        if (gameVictoryPanel != null) gameVictoryPanel.SetActive(false);
 
         Time.timeScale = 1f;
     }
@@ -77,6 +93,18 @@ public class GameplayUIRoot : MonoBehaviour
 
         pauseMenu.SetActive(false);
         Time.timeScale = 1f;
+    }
+
+    public void ShowGameOver()
+    {
+        if (pauseMenu != null) pauseMenu.SetActive(false);
+        if (gameOverPanel != null) gameOverPanel.SetActive(true);
+    }
+
+    public void ShowVictory()
+    {
+        if (pauseMenu != null) pauseMenu.SetActive(false);
+        if (gameVictoryPanel != null) gameVictoryPanel.SetActive(true);
     }
 
     public void TogglePauseMenu()
@@ -113,4 +141,8 @@ public class GameplayUIRoot : MonoBehaviour
 
         Time.timeScale = 1f;
     }
+
+    public void OnRestartPressed() => GameFlowManager.Instance?.RestartCurrentScene();
+    public void OnMainMenuPressed() => GameFlowManager.Instance?.ReturnToMainMenu();
+    public void OnQuitPressed() => GameFlowManager.Instance?.QuitGame();
 }

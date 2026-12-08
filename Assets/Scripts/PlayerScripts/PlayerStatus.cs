@@ -321,6 +321,15 @@ public class PlayerStatus : MonoBehaviour
         }
     }
 
+    public void ApplySavedStats(int savedMaxHealth, int savedHealth, int savedMana, bool speed, bool regen)
+    {
+        maxHealth = Mathf.Max(1, savedMaxHealth);
+        currentHealth = Mathf.Clamp(savedHealth, 1, maxHealth);
+        currentMana = Mathf.Clamp(savedMana, 0, maxMana);
+        SpeedBuff = speed;
+        ManaRegen = regen;
+    }
+
     public void RestoreHealth(int amount)
     {
         if (isDead || amount <= 0)
