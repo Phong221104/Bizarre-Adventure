@@ -457,12 +457,12 @@ MonoBehaviour:
   shootProjectileSpawnPoint: {fileID: 3817515910626392728}
   shootProjectilePrefab: {fileID: 8590237908288674335, guid: ec33d324e9cb48045ae2da4e811d4b10, type: 3}
   toxinArea: {fileID: 5728943571137022201}
-  moveSpeed: 3.5
+  moveSpeed: 3.8
   decisionDistance: 5
   punchDistance: 8
   nextWaypointDistance: 0.3
   minIdleTime: 0.8
-  maxIdleTime: 1.8
+  maxIdleTime: 1.2
   walkChance: 50
   shootChance: 70
   punchChance: 30
@@ -470,7 +470,7 @@ MonoBehaviour:
   punchSpreadAngle: 45
   toxinCooldown: 12
   toxinAttackWeight: 40
-  buffHealthPercent: 0.5
+  buffHealthPercent: 0.6
   buffMoveSpeedMultiplier: 1.25
   currentState: 0
   previousState: 0
@@ -486,7 +486,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a6f1a57e104466408bc18aebfebed29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxHealth: 2000
+  maxHealth: 4000
   contactDamage: 1
   currentHealth: 0
   isDead: 0

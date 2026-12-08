@@ -255,7 +255,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 776c68b3b4602454daa6680290e2e278, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThornSlimeHealth
-  maxHealth: 1600
+  maxHealth: 2000
   contactDamage: 1
   currentHealth: 0
   isDead: 0

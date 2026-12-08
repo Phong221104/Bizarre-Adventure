@@ -21,10 +21,15 @@ public class EnemyHealthBar : MonoBehaviour
     [SerializeField] private bool hideWhenFullHealth = false;
     [SerializeField] private bool hideAfterDeath = true;
 
+    private Vector3 initialScale;
+
+
     private EnemyHealth enemyHealth;
 
     private void Awake()
     {
+        initialScale = transform.localScale;
+
         enemyHealth =
             GetComponentInParent<EnemyHealth>();
 
@@ -158,5 +163,22 @@ public class EnemyHealthBar : MonoBehaviour
         barOffset = offset;
 
         ApplyLayout();
+    }
+
+    private void LateUpdate()
+    {
+        Transform parent = transform.parent;
+        if (parent == null)
+            return;
+
+        transform.rotation = Quaternion.identity;
+
+        Vector3 scale = initialScale;
+        scale.x = Mathf.Abs(initialScale.x) * Mathf.Sign(parent.lossyScale.x);
+        transform.localScale = scale;
+
+        Vector3 parentScale = parent.lossyScale;
+        parentScale.x = Mathf.Abs(parentScale.x);
+        transform.position = parent.position + Vector3.Scale(barOffset, parentScale);
     }
 }

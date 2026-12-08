@@ -40,6 +40,9 @@ public class PlayerStatus : MonoBehaviour
     [Header("Toxin Debuff")]
     [SerializeField] private float toxinDamageMultiplier = 2f;
     [SerializeField] private float toxinDuration = 4f;
+    [SerializeField] private int toxinTickDamage = 1;
+    [SerializeField] private float toxinTickInterval = 2.5f;
+    [SerializeField] private int toxinTickCount = 2;
 
     public event Action<int, int> HealthChanged;
     public event Action<int, int> MaxHealthChanged;
@@ -56,6 +59,7 @@ public class PlayerStatus : MonoBehaviour
     private Coroutine toxinCoroutine;
     private Coroutine armorRegenerationCoroutine;
     private Coroutine manaRegenerationCoroutine;
+    private Coroutine toxinTickCoroutine;
 
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
@@ -103,41 +107,36 @@ public class PlayerStatus : MonoBehaviour
 
         lastDamageTime = Time.time;
 
+        int finalDamage = isToxinActive
+            ? Mathf.RoundToInt(damage * toxinDamageMultiplier)
+            : damage;
+
+        ApplyDamage(finalDamage);
+    }
+
+    private void ApplyDamage(int amount)
+    {
+        if (isDead || amount <= 0)
+            return;
+
         if (currentArmor > 0)
         {
             int oldArmor = currentArmor;
-
-            currentArmor = Mathf.Max(0, currentArmor - damage);
-
+            currentArmor = Mathf.Max(0, currentArmor - amount);
             NotifyArmorChanged(oldArmor);
-
-            StartArmorRegeneration();
-            Hurt();
-            return;
         }
-
-        int oldHealth = currentHealth;
-
-        int finalDamage = damage;
-
-        if (isToxinActive)
+        else
         {
-            finalDamage = Mathf.RoundToInt(
-                damage * toxinDamageMultiplier
-            );
-        }
-
-        currentHealth -= finalDamage;
-
-        if (currentHealth <= 0)
-        {
-            currentHealth = 0;
+            int oldHealth = currentHealth;
+            currentHealth = Mathf.Max(0, currentHealth - amount);
             NotifyHealthChanged(oldHealth);
-            Die();
-            return;
-        }
 
-        NotifyHealthChanged(oldHealth);
+            if (currentHealth == 0)
+            {
+                Die();
+                return;
+            }
+        }
 
         Hurt();
         StartArmorRegeneration();
@@ -211,12 +210,36 @@ public class PlayerStatus : MonoBehaviour
         if (isDead)
             return;
 
+        bool wasActive = isToxinActive;
+
         if (toxinCoroutine != null)
-        {
             StopCoroutine(toxinCoroutine);
-        }
 
         toxinCoroutine = StartCoroutine(ToxinRoutine());
+
+        if (!wasActive)
+        {
+            if (toxinTickCoroutine != null)
+                StopCoroutine(toxinTickCoroutine);
+
+            toxinTickCoroutine = StartCoroutine(ToxinTickRoutine());
+        }
+    }
+
+    private IEnumerator ToxinTickRoutine()
+    {
+        for (int i = 0; i < toxinTickCount; i++)
+        {
+            if (i > 0)
+                yield return new WaitForSeconds(toxinTickInterval);
+
+            ApplyDamage(toxinTickDamage);
+
+            if (isDead)
+                yield break;
+        }
+
+        toxinTickCoroutine = null;
     }
 
     private IEnumerator ToxinRoutine()
@@ -361,6 +384,12 @@ public class PlayerStatus : MonoBehaviour
         {
             StopCoroutine(manaRegenerationCoroutine);
             manaRegenerationCoroutine = null;
+        }
+
+        if (toxinTickCoroutine != null)
+        {
+            StopCoroutine(toxinTickCoroutine);
+            toxinTickCoroutine = null;
         }
 
         animator.SetTrigger("Die");
