@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 28ff6022bb0093d4e9ab2e075a0a6614
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - dialogueData: {instanceID: 0}
+  - dialoguePanel: {instanceID: 0}
+  - dialogueText: {instanceID: 0}
+  - nameText: {instanceID: 0}
+  - portraitImage: {instanceID: 0}
+  - requiredBoss: {instanceID: 0}
+  - shopScriptToEnable: {instanceID: 0}
+  - interactTextToEnable: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

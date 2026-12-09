@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5d08fb927cc92f479e9669c1a0358dc, type: 3}
+  m_Name: ArcherDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogueData
+  npcName: "Cung th\u1EE7"
+  npcPortrait: {fileID: -7132172409892320828, guid: a5a2161553671a74fb6081b23c9d4607, type: 3}
+  dialogueLines:
+  - "Ng\u01B0\u1EDDi m\u1EDBi \xE0? Ta ch\u01B0a t\u1EEBng th\u1EA5y c\u1EADu \u1EDF
+    nh\u1EEFng n\u01A1i ta t\u1EEBng \u0111i qua."
+  - "C\xF3 c\u1EA7n gi\xFAp m\u1ED9t tay kh\xF4ng? Ta nh\u1EAFm b\u1EAFn t\u1ED1t
+    l\u1EAFm \u0111\u1EA5y."
+  - "50 \u0111\u1ED3ng v\xE0ng th\xEC sao? \u0110\u1EE7 \u0111\u1EC3 ta trao \u0111\u1ED5i
+    v\u1EDBi t\xEAn th\u01B0\u01A1ng nh\xE2n kia l\u1EA5y th\u1EE9c \u0103n trong
+    m\u1ED9t th\u1EDDi gian."
+  - "Suy ngh\u0129 \u0111i."
+  typingSpeed: 0.05
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  autoProgressLines: 
+  autoProgressDelay: 1.5

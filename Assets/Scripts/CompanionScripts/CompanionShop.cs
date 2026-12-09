@@ -4,18 +4,28 @@ public class CompanionShop : MonoBehaviour
 {
     [Header("Companion")]
     [SerializeField] private CompanionID companionID;
-    [SerializeField] private int price;
+
+    [SerializeField, Min(0)]
+    private int price;
 
     private bool purchased;
 
+    private int lastPurchaseFrame = -1;
+
     private void Awake()
     {
-        Debug.Log("CompanionShop đã Awake: " + gameObject.name);
+        Debug.Log(
+            "CompanionShop đã Awake: " +
+            gameObject.name
+        );
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        Debug.Log("Trigger Enter: " + collision.name);
+        Debug.Log(
+            "CompanionShop Trigger Enter: " +
+            collision.name
+        );
     }
 
     private void OnTriggerStay2D(Collider2D collision)
@@ -23,49 +33,119 @@ public class CompanionShop : MonoBehaviour
         if (purchased)
             return;
 
-        if (collision.GetComponentInParent<PlayerStatus>() == null)
+        if (lastPurchaseFrame == Time.frameCount)
             return;
 
-        Debug.Log("Đã phát hiện Player");
+        PlayerStatus playerStatus =
+            collision.GetComponentInParent<PlayerStatus>();
+
+        if (playerStatus == null)
+            return;
 
         if (!Input.GetKeyDown(KeyCode.F))
             return;
 
-        Debug.Log("Đã nhấn F");
+        lastPurchaseFrame = Time.frameCount;
 
-        CompanionManager companionManager =
-            collision.GetComponentInParent<CompanionManager>();
+        Debug.Log("Đã nhấn F mua Companion.");
 
+        // GoldManager vẫn nằm trên Player.
         GoldManager goldManager =
             collision.GetComponentInParent<GoldManager>();
 
-        Debug.Log("CompanionManager: " + companionManager);
-        Debug.Log("GoldManager: " + goldManager);
+        // CompanionManager đã tách khỏi Player,
+        // nên phải tìm trong toàn Scene.
+        CompanionManager companionManager =
+            FindAnyObjectByType<CompanionManager>();
 
-        if (companionManager == null || goldManager == null)
-            return;
+        Debug.Log(
+            "CompanionManager: " +
+            companionManager
+        );
 
-        Debug.Log("Companion ID: " + companionID);
-        Debug.Log("Has Companion: " + companionManager.HasCompanion(companionID));
+        Debug.Log(
+            "GoldManager: " +
+            goldManager
+        );
 
-        if (!goldManager.CanAfford(price))
+        if (companionManager == null)
         {
-            Debug.Log("Không đủ vàng!");
+            Debug.LogWarning(
+                "Không tìm thấy CompanionManager " +
+                "trong Scene."
+            );
+
             return;
         }
 
-        Debug.Log("Đủ vàng");
+        if (goldManager == null)
+        {
+            Debug.LogWarning(
+                "Không tìm thấy GoldManager trên Player."
+            );
+
+            return;
+        }
+
+        Debug.Log(
+            "Companion ID: " +
+            companionID +
+            " | Giá: " +
+            price +
+            " | Gold hiện tại: " +
+            goldManager.Gold
+        );
+
+        if (companionManager.HasCompanion(companionID))
+        {
+            Debug.Log(
+                "Player đã sở hữu Companion này."
+            );
+
+            return;
+        }
+
+        if (price > 0 &&
+            !goldManager.CanAfford(price))
+        {
+            Debug.Log(
+                "Không đủ vàng để mua Companion."
+            );
+
+            return;
+        }
 
         if (!companionManager.TryUnlockCompanion(companionID))
         {
-            Debug.Log("TryUnlockCompanion thất bại!");
+            Debug.LogWarning(
+                "TryUnlockCompanion thất bại."
+            );
+
             return;
         }
 
-        Debug.Log("Spawn Companion thành công");
+        if (price > 0)
+        {
+            bool spent =
+                goldManager.Spend(price);
 
-        goldManager.Spend(price);
+            if (!spent)
+            {
+                Debug.LogError(
+                    "Companion đã được mở khóa nhưng " +
+                    "không thể trừ Gold."
+                );
+
+                return;
+            }
+        }
+
         purchased = true;
+
+        Debug.Log(
+            "Mua Companion thành công: " +
+            companionID
+        );
 
         Destroy(gameObject);
     }

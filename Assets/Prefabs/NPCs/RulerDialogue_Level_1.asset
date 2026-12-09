@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5d08fb927cc92f479e9669c1a0358dc, type: 3}
+  m_Name: RulerDialogue_Level_1
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogueData
+  npcName: ???
+  npcPortrait: {fileID: -5908238798454654921, guid: 1bc0f5da0b2e0944da1f4d12d2a16463, type: 3}
+  dialogueLines:
+  - "Ch\xE0o m\u1EEBng t\u1EDBi v\u1EDBi h\u1EA7m ng\u1EE5c ch\u1EBFt ch\xF3c."
+  - "Ta l\xE0 ng\u01B0\u1EDDi canh gi\u1EEF lu\u1EADt l\u1EC7 c\u1EE7a h\u1EA7m ng\u1EE5c
+    n\xE0y."
+  - "Ph\xEDa tr\u01B0\u1EDBc ng\u01B0\u01A1i \u0111\u1EA7y r\u1EABy qu\xE1i v\u1EADt
+    nguy hi\u1EC3m \u0111ang ch\u1EDD \u0111\u1EE3i."
+  - "S\u1EE3 h\xE3i m\xE0 kh\xF4ng b\u01B0\u1EDBc t\u1EDBi c\u0169ng kh\xF4ng sao
+    \u0111\xE2u, r\u1ED3i th\xE2n x\xE1c ng\u01B0\u01A1i c\u0169ng s\u1EBD m\u1EE5c
+    r\u1EEFa \u1EDF n\u01A1i n\xE0y th\xF4i."
+  - "N\u1EBFu mu\u1ED1n ra kh\u1ECFi \u0111\xE2y, \xEDt nh\u1EA5t ng\u01B0\u1EDDi
+    c\u1EA7n ph\u1EA3i s\u1ED1ng s\xF3t kh\u1ECFi l\u0169 qu\xE1i v\u1EADt kia."
+  - "Tr\u01B0\u1EDBc h\u1EBFt ng\u01B0\u1EDDi c\u1EA7n l\xE0m quen v\u1EDBi n\u01A1i
+    n\xE0y \u0111\xE3."
+  - "(AWSD \u0111\u1EC3 di chuy\u1EC3n...)."
+  - "(S\u1EED d\u1EE5ng chu\u1ED9t \u0111\u1EC3 ng\u1EAFm, chu\u1ED9t tr\xE1i \u0111\u1EC3
+    b\u1EAFn, s\u1EBD ti\xEAu t\u1ED1n m\u1ED9t l\u01B0\u1EE3ng ma l\u1EF1c nh\u1EA5t
+    \u0111\u1ECBnh cho m\u1ED7i ph\xE1t b\u1EAFn...)."
+  - "(Chu\u1ED9t ph\u1EA3i \u0111\u1EC3 l\u01B0\u1EDBt t\u1EDBi m\u1ED9t \u0111o\u1EA1n...)."
+  - "(Nh\u1EA5n F \u0111\u1EC3 t\u01B0\u01A1ng t\xE1c...)."
+  - "Ch\xFAc ng\u01B0\u01A1i may m\u1EAFn."
+  typingSpeed: 0.05
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  autoProgressLines: 
+  autoProgressDelay: 1.5

@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5d08fb927cc92f479e9669c1a0358dc, type: 3}
+  m_Name: PriestDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogueData
+  npcName: "Tu n\u1EEF"
+  npcPortrait: {fileID: -4749681873034518491, guid: 1d2b9d582c8270c469a7e69426473656, type: 3}
+  dialogueLines:
+  - "C\u1EA3m \u01A1n c\u1EADu \u0111\xE3 gi\u1EA3i c\u1EE9u t\xF4i kh\u1ECFi t\xEAn
+    qu\xE1i v\u1EADt \u0111\xF3."
+  - "N\u01A1i n\xE0y th\u1EADt \u0111\xE1ng s\u1EE3, xung quanh \u1EDF \u0111\xE2u
+    c\u0169ng to\xE0n l\xE0 qu\xE1i v\u1EADt."
+  - "T\xF4i \u0111\xE3 kh\xF4ng th\u1EC3 s\u1ED1ng s\xF3t n\u1EBFu kh\xF4ng c\xF3
+    c\u1EADu gi\xFAp."
+  - "C\u1EADu c\xF3 th\u1EC3 cho t\xF4i \u0111i theo \u0111\u01B0\u1EE3c kh\xF4ng.
+    Tuy t\xF4i kh\xF4ng gi\u1ECFi chi\u1EBFn \u0111\u1EA5u nh\u1EEFng c\xF3 th\u1EC3
+    gi\xFAp c\u1EADu ch\u1EEFa tr\u1ECB."
+  typingSpeed: 0.05
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  autoProgressLines: 
+  autoProgressDelay: 1.5

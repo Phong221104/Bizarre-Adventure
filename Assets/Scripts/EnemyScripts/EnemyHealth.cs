@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 public abstract class EnemyHealth : MonoBehaviour
@@ -76,12 +76,23 @@ public abstract class EnemyHealth : MonoBehaviour
 
     protected virtual void Die()
     {
+        Debug.Log(
+            gameObject.name +
+            " | EnemyHealth.Die() được gọi"
+        );
+
         if (isDead)
             return;
 
         isDead = true;
 
         itemDrop?.DropItems();
+
+        Debug.Log(
+            gameObject.name +
+            " | Đang gọi OnDeath"
+        );
+
         OnDeath?.Invoke();
 
         animator.SetTrigger("Die");
