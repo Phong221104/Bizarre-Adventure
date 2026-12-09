@@ -58,6 +58,7 @@ public class GameFlowManager : MonoBehaviour
         {
             if (CurrentSlot < 0)
                 CurrentSlot = SaveManager.Instance.GetTargetSlotForNewGame();
+            Debug.Log("Saved");
 
             SaveManager.Instance.Save(CurrentSlot, SaveManager.Capture());
         }
@@ -108,6 +109,7 @@ public class GameFlowManager : MonoBehaviour
     public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;
+        Debug.Log("Returned");
         SceneManager.LoadScene(MenuSceneName);
     }
 

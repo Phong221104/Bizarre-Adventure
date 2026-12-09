@@ -8,6 +8,8 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private GameObject saveSlotPanel;    // SaveSlot
     [SerializeField] private GameObject confirmPanel;     // ContinueConfirm
     [SerializeField] private TMP_Text confirmText;        // Text câu hỏi trong ContinueConfirm
+    [SerializeField] private GameObject playButton;
+    [SerializeField] private GameObject exitButton;
 
     [SerializeField] private SaveSlotButton[] slots;      // Save_1, Save_2, Save_3
 
@@ -18,9 +20,13 @@ public class MainMenuUI : MonoBehaviour
 
     private void Start()
     {
-        confirmPanel.SetActive(false);
-        saveSlotPanel.SetActive(false);
         continueButton.SetActive(AnySaveExists());
+        playButton.SetActive(true);
+        exitButton.SetActive(true);
+
+        saveSlotPanel.SetActive(false);
+        confirmPanel.SetActive(false);
+
         RefreshSlots();
     }
 
@@ -41,7 +47,13 @@ public class MainMenuUI : MonoBehaviour
     public void OnContinuePressed()
     {
         RefreshSlots();
+
+        continueButton.SetActive(false);
+        playButton.SetActive(false);
+        exitButton.SetActive(false);
+
         saveSlotPanel.SetActive(true);
+        confirmPanel.SetActive(false);
     }
 
     // Gắn vào nút Chơi mới
@@ -64,6 +76,8 @@ public class MainMenuUI : MonoBehaviour
         if (!SaveManager.Instance.HasData(slotIndex)) return;   // slot trống: không làm gì
 
         pendingSlot = slotIndex;
+        saveSlotPanel.SetActive(false);
+        confirmPanel.SetActive(true);
         confirmText.text = ContinueText;
         confirmPanel.SetActive(true);
     }
@@ -81,7 +95,21 @@ public class MainMenuUI : MonoBehaviour
     }
 
     // Gắn vào nút Không — slot context thì SaveSlot vẫn mở sẵn nên tự quay lại
-    public void OnConfirmNo() => confirmPanel.SetActive(false);
+    public void OnConfirmNo()
+    {
+        confirmPanel.SetActive(false);
+
+        if (pendingSlot >= 0)
+        {
+            saveSlotPanel.SetActive(true);
+        }
+        else
+        {
+            continueButton.SetActive(AnySaveExists());
+            playButton.SetActive(true);
+            exitButton.SetActive(true);
+        }
+    }
 
     // Gắn vào nút Thoát
     public void OnExitPressed() => GameFlowManager.Instance?.QuitGame();
