@@ -306,7 +306,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   slamPoint: {fileID: 5776536194868370345}
   spikePrefab: {fileID: 5549592107897152460, guid: bec0d7274eb709a4a894dd297e494b18, type: 3}
-  walkSpeed: 4.2
+  walkSpeed: 4.6
   nextWaypointDistance: 0.3
   attackRange: 3
   slamDelay: 0.42
@@ -335,7 +335,6 @@ MonoBehaviour:
   currentHealth: 0
   isDead: 0
   hurtFlashTime: 0.1
-  destroyDelay: 3
 --- !u!114 &3546847344162133473
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -354,6 +353,13 @@ MonoBehaviour:
   manaPrefab: {fileID: 8950942046715477435, guid: 2c54f6002a73e56419624d51f9424806, type: 3}
   oneManaChance: 55
   twoManaChance: 30
+  possibleItemDrops:
+  - itemPrefab: {fileID: 3882374537249001706, guid: cbcbd4e1563ad7448b8377053fe66b70, type: 3}
+    dropWeight: 10
+  - itemPrefab: {fileID: 8151524334490256295, guid: 7c5a734676b069d499d5f3d85127156e, type: 3}
+    dropWeight: 5
+  totalDropWeight: 100
+  canDropMultipleItems: 0
 --- !u!1001 &2305349403950292895
 PrefabInstance:
   m_ObjectHideFlags: 0

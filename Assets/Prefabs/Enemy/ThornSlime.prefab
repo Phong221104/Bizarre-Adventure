@@ -228,7 +228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThornSlimeAI
   target: {fileID: 0}
   thornProjectilePrefab: {fileID: 882471662869182007, guid: 9be6dcd6f6443db4a804fd48ef27ea06, type: 3}
-  walkSpeed: 2.5
+  walkSpeed: 3.2
   jumpSpeed: 4
   jumpDistance: 9
   attackDistance: 6
@@ -279,6 +279,9 @@ MonoBehaviour:
   manaPrefab: {fileID: 8950942046715477435, guid: 2c54f6002a73e56419624d51f9424806, type: 3}
   oneManaChance: 60
   twoManaChance: 40
+  possibleItemDrops: []
+  totalDropWeight: 100
+  canDropMultipleItems: 0
 --- !u!61 &5414161293688820672
 BoxCollider2D:
   m_ObjectHideFlags: 0

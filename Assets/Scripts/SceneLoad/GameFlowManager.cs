@@ -191,7 +191,10 @@ public class GameFlowManager : MonoBehaviour
         isEnded = true;
 
         if (CurrentSlot >= 0)
-            SaveManager.Instance.Delete(CurrentSlot);   // chết = mất dữ liệu slot này
+            SaveManager.Instance.Delete(CurrentSlot);
+
+        AudioManager.Instance?.StopMusic();
+        AudioManager.Instance?.PlayGameOver();
 
         Time.timeScale = 0f;
         GameplayUIRoot.Instance?.ShowGameOver();
@@ -203,7 +206,10 @@ public class GameFlowManager : MonoBehaviour
         isEnded = true;
 
         if (CurrentSlot >= 0)
-            SaveManager.Instance.Delete(CurrentSlot);   // thắng = kết thúc run
+            SaveManager.Instance.Delete(CurrentSlot);
+
+        AudioManager.Instance?.StopMusic();
+        AudioManager.Instance?.PlayGameVictory();
 
         Time.timeScale = 0f;
         GameplayUIRoot.Instance?.ShowVictory();

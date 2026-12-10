@@ -8,6 +8,7 @@ public class PlayerStatus : MonoBehaviour
     [SerializeField] private int maxHealth = 5;
     [SerializeField] private int currentHealth;
     [SerializeField] private int baseMaxHealth = 5;
+    [SerializeField] public bool maxedHealth;
 
     public bool HasMaxHealthBuff => maxHealth > baseMaxHealth;
 
@@ -347,6 +348,8 @@ public class PlayerStatus : MonoBehaviour
 
     public void IncreaseMaxHealth(int amount)
     {
+        if (maxedHealth)
+            return;
         if (amount <= 0)
             return;
 

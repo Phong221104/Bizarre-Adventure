@@ -7,14 +7,14 @@ public class HealthRing : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (isPurchased || !collision.CompareTag("Player"))
+        PlayerStatus playerStatus = collision.GetComponent<PlayerStatus>();
+        GoldManager goldManager = collision.GetComponent<GoldManager>();
+
+        if (isPurchased || !collision.CompareTag("Player") || playerStatus.maxedHealth)
             return;
 
         if (!Input.GetKeyDown(KeyCode.F))
             return;
-
-        PlayerStatus playerStatus = collision.GetComponent<PlayerStatus>();
-        GoldManager goldManager = collision.GetComponent<GoldManager>();
 
         if (playerStatus == null || goldManager == null)
             return;
@@ -24,6 +24,7 @@ public class HealthRing : MonoBehaviour
 
         playerStatus.IncreaseMaxHealth(2);
         goldManager.Spend(price);
+        playerStatus.maxedHealth = true;
         isPurchased = true;
 
         Destroy(gameObject);

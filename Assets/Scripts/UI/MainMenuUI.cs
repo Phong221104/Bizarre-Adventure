@@ -46,6 +46,7 @@ public class MainMenuUI : MonoBehaviour
     // Gắn vào nút Tiếp tục
     public void OnContinuePressed()
     {
+        AudioManager.Instance?.PlayButtonClick();
         RefreshSlots();
 
         continueButton.SetActive(false);
@@ -59,6 +60,7 @@ public class MainMenuUI : MonoBehaviour
     // Gắn vào nút Chơi mới
     public void OnPlayPressed()
     {
+        AudioManager.Instance?.PlayButtonClick();
         if (!AnySaveExists())
         {
             GameFlowManager.Instance.StartNewGame();
@@ -68,11 +70,15 @@ public class MainMenuUI : MonoBehaviour
         pendingSlot = -1;
         confirmText.text = NewGameText;
         confirmPanel.SetActive(true);
+        playButton.SetActive(false);
+        exitButton.SetActive(false);
+        continueButton.SetActive(false);
     }
 
     // SaveSlotButton gọi lên
     public void OnSlotClicked(int slotIndex)
     {
+        AudioManager.Instance?.PlayButtonClick();
         if (!SaveManager.Instance.HasData(slotIndex)) return;   // slot trống: không làm gì
 
         pendingSlot = slotIndex;
@@ -85,6 +91,7 @@ public class MainMenuUI : MonoBehaviour
     // Gắn vào nút Đồng ý
     public void OnConfirmYes()
     {
+        AudioManager.Instance?.PlayButtonClick();
         confirmPanel.SetActive(false);
         saveSlotPanel.SetActive(false);
 
@@ -97,6 +104,7 @@ public class MainMenuUI : MonoBehaviour
     // Gắn vào nút Không — slot context thì SaveSlot vẫn mở sẵn nên tự quay lại
     public void OnConfirmNo()
     {
+        AudioManager.Instance?.PlayButtonClick();
         confirmPanel.SetActive(false);
 
         if (pendingSlot >= 0)
@@ -112,5 +120,9 @@ public class MainMenuUI : MonoBehaviour
     }
 
     // Gắn vào nút Thoát
-    public void OnExitPressed() => GameFlowManager.Instance?.QuitGame();
+    public void OnExitPressed()
+    {
+        AudioManager.Instance?.PlayButtonClick();
+        GameFlowManager.Instance?.QuitGame();
+    }
 }

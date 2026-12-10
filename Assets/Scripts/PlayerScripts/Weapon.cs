@@ -90,6 +90,10 @@ public class Weapon : MonoBehaviour
     public WeaponID WeaponIDGet => weaponID;
     public Vector2 MousePos => mousePos;
 
+    public float FireRate => fireRate;
+    public float ManaCost => manaCost;
+    public WeaponID ID => weaponID;
+
     public bool Have
     {
         get => have;
@@ -258,6 +262,7 @@ public class Weapon : MonoBehaviour
             swingCoroutine =
                 StartCoroutine(Swing());
 
+            AudioManager.Instance?.PlayShoot();
             return;
         }
 
@@ -295,6 +300,8 @@ public class Weapon : MonoBehaviour
                 );
                 break;
         }
+
+        AudioManager.Instance?.PlayShoot();
 
         StartRecoil();
     }

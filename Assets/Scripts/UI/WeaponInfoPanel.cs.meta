@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: afcbc4442b4de1b43a747445431b537e
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - panelRoot: {instanceID: 0}
+  - weaponNameText: {instanceID: 0}
+  - priceText: {instanceID: 0}
+  - fireRateText: {instanceID: 0}
+  - manaCostText: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

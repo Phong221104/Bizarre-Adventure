@@ -227,7 +227,31 @@ MonoBehaviour:
   - {fileID: 775361646104475083}
   - {fileID: 4390698104383566930}
   - {fileID: 3902579949657734330}
-  tiers: []
+  tiers:
+  - tierName: 
+    tierWeight: 75
+    weaponPrefabs:
+    - {fileID: 3702291850912969415, guid: 298ee5a1afefca649ade2b63875f1309, type: 3}
+    - {fileID: 3215384311636836094, guid: 038aade0e90803d41b821f207805919d, type: 3}
+    - {fileID: 2510949688652277606, guid: 3d935e79e0fc7cc43bed2f8ca59e590b, type: 3}
+    - {fileID: 1124792332871425347, guid: c3a9d3c2d608dd94c8be4a5a05bff6d7, type: 3}
+    - {fileID: 3922177431890550063, guid: 4d314b5a6d6080340982225b0117c9bd, type: 3}
+    - {fileID: 482077596628433333, guid: c8e85f692ffe5ef479af99ecfe8e7b30, type: 3}
+  - tierName: 
+    tierWeight: 20
+    weaponPrefabs:
+    - {fileID: 7832624417788905501, guid: a0b7c076c6095ca4099a8567412ed619, type: 3}
+    - {fileID: 3977733925861313100, guid: 4f451c7727be60d439eaf6f34570713d, type: 3}
+    - {fileID: 883633780798942720, guid: 2972881f12b35fe4ba93817b7335fba5, type: 3}
+    - {fileID: 2173468337955411246, guid: cc146268bd4687a43a2bb7cc6954de6a, type: 3}
+    - {fileID: 7641907654127057462, guid: 6c940d2edb4e967438323ab9a6a0327e, type: 3}
+    - {fileID: 5788428595793009680, guid: b8d83cd99cef6e44b90dbd57a97dbd3f, type: 3}
+  - tierName: 
+    tierWeight: 5
+    weaponPrefabs:
+    - {fileID: 4944272196377706290, guid: f331e345a4dc6a74c89d8b2fca5115eb, type: 3}
+    - {fileID: 3205543987578655754, guid: 2820974f8a2adb64086216c9cc14dbf3, type: 3}
+    - {fileID: 2284901270308496301, guid: 877efdc45db1afd499e09279b72e01f0, type: 3}
   totalTierWeight: 100
 --- !u!1 &4343786718728238322
 GameObject:

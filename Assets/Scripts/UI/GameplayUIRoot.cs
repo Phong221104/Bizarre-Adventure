@@ -142,7 +142,19 @@ public class GameplayUIRoot : MonoBehaviour
         Time.timeScale = 1f;
     }
 
-    public void OnRestartPressed() => GameFlowManager.Instance?.RestartCurrentScene();
-    public void OnMainMenuPressed() => GameFlowManager.Instance?.ReturnToMainMenu();
-    public void OnQuitPressed() => GameFlowManager.Instance?.QuitGame();
+    public void OnRestartPressed()
+    {
+        AudioManager.Instance?.PlayButtonClick();
+        GameFlowManager.Instance?.RestartCurrentScene();
+    }
+    public void OnMainMenuPressed()
+    {
+        AudioManager.Instance?.PlayButtonClick();
+        GameFlowManager.Instance?.ReturnToMainMenu();
+    }
+    public void OnQuitPressed()
+    {
+        AudioManager.Instance?.PlayButtonClick();
+        GameFlowManager.Instance?.QuitGame();
+    }
 }

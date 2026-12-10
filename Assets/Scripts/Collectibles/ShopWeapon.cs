@@ -5,6 +5,9 @@ public class ShopWeapon : MonoBehaviour
     [SerializeField] private Weapon.WeaponID weaponID;
     [SerializeField] private int price;
 
+    public Weapon.WeaponID WeaponID => weaponID;
+    public int Price => price;
+
     private void OnTriggerStay2D(Collider2D collision)
     {
         if (!collision.CompareTag("Player"))

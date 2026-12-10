@@ -171,6 +171,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -233,6 +237,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -251,17 +259,25 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3708142151506635930, guid: 253342bd589418845a755d5cda1528a7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4310983879187575843, guid: 253342bd589418845a755d5cda1528a7, type: 3}
       propertyPath: m_Name
       value: NPC_Merchant
       objectReference: {fileID: 0}
+    - target: {fileID: 4310983879187575843, guid: 253342bd589418845a755d5cda1528a7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4753601051520261119, guid: 253342bd589418845a755d5cda1528a7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 45.865253
+      value: 45.27
       objectReference: {fileID: 0}
     - target: {fileID: 4753601051520261119, guid: 253342bd589418845a755d5cda1528a7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -58.744934
+      value: -59.69
       objectReference: {fileID: 0}
     - target: {fileID: 4753601051520261119, guid: 253342bd589418845a755d5cda1528a7, type: 3}
       propertyPath: m_LocalPosition.z
@@ -406,6 +422,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -499,6 +519,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -561,6 +585,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -596,7 +624,7 @@ Transform:
   m_GameObject: {fileID: 68756942}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 27.77, y: -5.2, z: 0}
+  m_LocalPosition: {x: 29, y: -5.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -613,6 +641,10 @@ PrefabInstance:
     - target: {fileID: 8882407825668606037, guid: d181a26c8bce7094095e75872d9e75a5, type: 3}
       propertyPath: m_Name
       value: TX Props_3 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8882407825668606037, guid: d181a26c8bce7094095e75872d9e75a5, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8951085244290018611, guid: d181a26c8bce7094095e75872d9e75a5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -710,6 +742,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -60129,6 +60165,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -60191,6 +60231,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -60252,6 +60296,10 @@ PrefabInstance:
     - target: {fileID: 6467545051342252538, guid: 4814cfadae7061f4ba4bce8b9559f6a6, type: 3}
       propertyPath: m_Name
       value: TX Props_63
+      objectReference: {fileID: 0}
+    - target: {fileID: 6467545051342252538, guid: 4814cfadae7061f4ba4bce8b9559f6a6, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -60523,6 +60571,75 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1001 &142008332
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 378327110972135952, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_Name
+      value: NPC_Ruler
+      objectReference: {fileID: 0}
+    - target: {fileID: 4211318137710491945, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: dialogueData
+      value: 
+      objectReference: {fileID: 11400000, guid: 48c9665620518bc4198d9920265d7b56, type: 2}
+    - target: {fileID: 6355160026465163584, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.2199922
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355160026465163584, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.1928722
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355160026465163584, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355160026465163584, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355160026465163584, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355160026465163584, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355160026465163584, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355160026465163584, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355160026465163584, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6355160026465163584, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7051423327984031205, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9080171065167770289, guid: f5a973472b8212f46994e499efa7af25, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: f5a973472b8212f46994e499efa7af25, type: 3}
 --- !u!1001 &142859779
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -60574,6 +60691,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -60652,10 +60773,10 @@ MonoBehaviour:
   - enemies:
     - enemyPrefab: {fileID: 4911211961146539880, guid: 8b6386746c7f4324c92c0af462e0b4d3, type: 3}
       spawnPoint: {fileID: 1462222766}
-    - enemyPrefab: {fileID: 4911211961146539880, guid: 8b6386746c7f4324c92c0af462e0b4d3, type: 3}
+    - enemyPrefab: {fileID: 5171316184063994345, guid: f76d755f8dd34104ea1fdd4aedb17094, type: 3}
       spawnPoint: {fileID: 1437387676}
   - enemies:
-    - enemyPrefab: {fileID: 4235247327990094881, guid: e0bd0ed4fbb943946b8a1a2fdfdea4c4, type: 3}
+    - enemyPrefab: {fileID: 5171316184063994345, guid: f76d755f8dd34104ea1fdd4aedb17094, type: 3}
       spawnPoint: {fileID: 808863717}
     - enemyPrefab: {fileID: 4235247327990094881, guid: e0bd0ed4fbb943946b8a1a2fdfdea4c4, type: 3}
       spawnPoint: {fileID: 1523312556}
@@ -60760,6 +60881,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -60822,6 +60947,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -60883,6 +61012,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -60958,6 +61091,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vase
       objectReference: {fileID: 0}
+    - target: {fileID: 3637391212135873242, guid: 5dc4ed0b62b50a84b898f6ddfa2e21c6, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61032,6 +61169,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vase
       objectReference: {fileID: 0}
+    - target: {fileID: 3637391212135873242, guid: 5dc4ed0b62b50a84b898f6ddfa2e21c6, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61093,6 +61234,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -61156,6 +61301,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61218,6 +61367,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61279,6 +61432,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -61372,6 +61529,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -61514,6 +61675,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61638,6 +61803,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61699,6 +61868,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -61793,6 +61966,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61886,6 +62063,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -61948,6 +62129,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -62009,6 +62194,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -62084,6 +62273,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vase
       objectReference: {fileID: 0}
+    - target: {fileID: 3637391212135873242, guid: 5dc4ed0b62b50a84b898f6ddfa2e21c6, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -62145,6 +62338,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -62593,6 +62790,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -62654,6 +62855,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -62717,6 +62922,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -62779,6 +62988,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -62840,6 +63053,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -63241,11 +63458,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5821998514899109517, guid: 4814cfadae7061f4ba4bce8b9559f6a6, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 58.058254
+      value: 58.12
       objectReference: {fileID: 0}
     - target: {fileID: 5821998514899109517, guid: 4814cfadae7061f4ba4bce8b9559f6a6, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 12.207691
+      value: 10.35
       objectReference: {fileID: 0}
     - target: {fileID: 5821998514899109517, guid: 4814cfadae7061f4ba4bce8b9559f6a6, type: 3}
       propertyPath: m_LocalPosition.z
@@ -63282,6 +63499,10 @@ PrefabInstance:
     - target: {fileID: 6467545051342252538, guid: 4814cfadae7061f4ba4bce8b9559f6a6, type: 3}
       propertyPath: m_Name
       value: TX Props_63 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 6467545051342252538, guid: 4814cfadae7061f4ba4bce8b9559f6a6, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -63519,6 +63740,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -63580,6 +63805,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -63643,6 +63872,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -63704,6 +63937,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -63837,6 +64074,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TX Props_3
       objectReference: {fileID: 0}
+    - target: {fileID: 8882407825668606037, guid: d181a26c8bce7094095e75872d9e75a5, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 8951085244290018611, guid: d181a26c8bce7094095e75872d9e75a5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 71.97
@@ -63907,7 +64148,7 @@ Transform:
   m_GameObject: {fileID: 706048140}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 18.45, y: 4.97, z: 0}
+  m_LocalPosition: {x: 18.45, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -64200,6 +64441,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -64261,6 +64506,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -64324,6 +64573,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -64385,6 +64638,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -64448,6 +64705,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -64510,6 +64771,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -64531,6 +64796,10 @@ PrefabInstance:
     - target: {fileID: 2625345442869378329, guid: 3e2b09b34aefb334e95b144b087288ae, type: 3}
       propertyPath: m_Name
       value: TX Props_41
+      objectReference: {fileID: 0}
+    - target: {fileID: 2625345442869378329, guid: 3e2b09b34aefb334e95b144b087288ae, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2732249280716411048, guid: 3e2b09b34aefb334e95b144b087288ae, type: 3}
       propertyPath: m_LocalPosition.x
@@ -64602,7 +64871,7 @@ Transform:
   m_GameObject: {fileID: 808863716}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 58.45, y: 22.5, z: 0}
+  m_LocalPosition: {x: 58.45, y: 24, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -64664,6 +64933,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -64758,6 +65031,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -64851,6 +65128,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -64912,6 +65193,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -65088,6 +65373,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65150,6 +65439,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65211,6 +65504,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -65279,6 +65576,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65304,11 +65605,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 694448674120888916, guid: a284ba780f65ff04480153101cc15be5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 56.744804
+      value: 53.24
       objectReference: {fileID: 0}
     - target: {fileID: 694448674120888916, guid: a284ba780f65ff04480153101cc15be5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 22.406261
+      value: 19.06
       objectReference: {fileID: 0}
     - target: {fileID: 694448674120888916, guid: a284ba780f65ff04480153101cc15be5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -65345,6 +65646,10 @@ PrefabInstance:
     - target: {fileID: 1683074381638066303, guid: a284ba780f65ff04480153101cc15be5, type: 3}
       propertyPath: m_Name
       value: TX Props_0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1683074381638066303, guid: a284ba780f65ff04480153101cc15be5, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -65486,6 +65791,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TX Props_63
       objectReference: {fileID: 0}
+    - target: {fileID: 6467545051342252538, guid: 4814cfadae7061f4ba4bce8b9559f6a6, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65555,6 +65864,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vase
       objectReference: {fileID: 0}
+    - target: {fileID: 3637391212135873242, guid: 5dc4ed0b62b50a84b898f6ddfa2e21c6, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65616,6 +65929,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -65679,6 +65996,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65741,6 +66062,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65762,6 +66087,10 @@ PrefabInstance:
     - target: {fileID: 3935663609771691699, guid: 57a09c6a3840c3c408093225c10e4a78, type: 3}
       propertyPath: m_Name
       value: TX Props_2 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 3935663609771691699, guid: 57a09c6a3840c3c408093225c10e4a78, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6695198156035901232, guid: 57a09c6a3840c3c408093225c10e4a78, type: 3}
       propertyPath: m_LocalPosition.x
@@ -65860,6 +66189,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65957,6 +66290,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65978,6 +66315,10 @@ PrefabInstance:
     - target: {fileID: 1570710705869122225, guid: ce0f6c9ffac72a746a0991b9d0076b7e, type: 3}
       propertyPath: m_Name
       value: TX Props_20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1570710705869122225, guid: ce0f6c9ffac72a746a0991b9d0076b7e, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 7369213815236030420, guid: ce0f6c9ffac72a746a0991b9d0076b7e, type: 3}
       propertyPath: m_LocalPosition.x
@@ -66076,6 +66417,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66138,6 +66483,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66173,7 +66522,7 @@ Transform:
   m_GameObject: {fileID: 1348442244}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 62.4, y: 26.3, z: 0}
+  m_LocalPosition: {x: 62.4, y: 24, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -66245,6 +66594,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -66333,6 +66686,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8594222730606885484, guid: f49e35a58cc28124f9ae27c92b652486, type: 3}
+      propertyPath: tiers.Array.data[2].weaponPrefabs.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8594222730606885484, guid: f49e35a58cc28124f9ae27c92b652486, type: 3}
       propertyPath: 'tiers.Array.data[0].weaponPrefabs.Array.data[0]'
       value: 
       objectReference: {fileID: 3702291850912969415, guid: 298ee5a1afefca649ade2b63875f1309, type: 3}
@@ -66372,6 +66729,18 @@ PrefabInstance:
       propertyPath: 'tiers.Array.data[1].weaponPrefabs.Array.data[3]'
       value: 
       objectReference: {fileID: 2173468337955411246, guid: cc146268bd4687a43a2bb7cc6954de6a, type: 3}
+    - target: {fileID: 8594222730606885484, guid: f49e35a58cc28124f9ae27c92b652486, type: 3}
+      propertyPath: 'tiers.Array.data[2].weaponPrefabs.Array.data[0]'
+      value: 
+      objectReference: {fileID: 4944272196377706290, guid: f331e345a4dc6a74c89d8b2fca5115eb, type: 3}
+    - target: {fileID: 8594222730606885484, guid: f49e35a58cc28124f9ae27c92b652486, type: 3}
+      propertyPath: 'tiers.Array.data[2].weaponPrefabs.Array.data[1]'
+      value: 
+      objectReference: {fileID: 2284901270308496301, guid: 877efdc45db1afd499e09279b72e01f0, type: 3}
+    - target: {fileID: 8594222730606885484, guid: f49e35a58cc28124f9ae27c92b652486, type: 3}
+      propertyPath: 'tiers.Array.data[2].weaponPrefabs.Array.data[2]'
+      value: 
+      objectReference: {fileID: 3205543987578655754, guid: 2820974f8a2adb64086216c9cc14dbf3, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66402,7 +66771,7 @@ Transform:
   m_GameObject: {fileID: 1437387675}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 75.4, y: 27.9, z: 0}
+  m_LocalPosition: {x: 75.4, y: 24, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -66459,6 +66828,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -66522,6 +66895,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66543,6 +66920,10 @@ PrefabInstance:
     - target: {fileID: 1261652484912433644, guid: a51d57de51d3ca94d9050619dde8ef1e, type: 3}
       propertyPath: m_Name
       value: TX Props_102
+      objectReference: {fileID: 0}
+    - target: {fileID: 1261652484912433644, guid: a51d57de51d3ca94d9050619dde8ef1e, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 2570764899299033240, guid: a51d57de51d3ca94d9050619dde8ef1e, type: 3}
       propertyPath: m_LocalScale.x
@@ -66618,7 +66999,7 @@ Transform:
   m_GameObject: {fileID: 1462222765}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 55.5, y: 25.9, z: 0}
+  m_LocalPosition: {x: 55.5, y: 27, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -66676,6 +67057,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66711,7 +67096,7 @@ Transform:
   m_GameObject: {fileID: 1472331622}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 29, y: -0.19, z: 0}
+  m_LocalPosition: {x: 29, y: 2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -66728,6 +67113,10 @@ PrefabInstance:
     - target: {fileID: 3634488800266733776, guid: d700b5eb067c31049b5f097c27f1abfc, type: 3}
       propertyPath: m_Name
       value: TX Props_58
+      objectReference: {fileID: 0}
+    - target: {fileID: 3634488800266733776, guid: d700b5eb067c31049b5f097c27f1abfc, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9197124206224460786, guid: d700b5eb067c31049b5f097c27f1abfc, type: 3}
       propertyPath: m_LocalPosition.x
@@ -66826,6 +67215,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -66887,6 +67280,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -67259,7 +67656,7 @@ Transform:
   m_GameObject: {fileID: 1521528050}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 69.8, y: 25.6, z: 0}
+  m_LocalPosition: {x: 69.8, y: 24, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -67290,7 +67687,7 @@ Transform:
   m_GameObject: {fileID: 1523312555}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 73.8, y: 22.5, z: 0}
+  m_LocalPosition: {x: 73.8, y: 27, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -67347,6 +67744,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -67409,6 +67810,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -67655,6 +68060,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -67716,6 +68125,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -67779,6 +68192,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -67840,6 +68257,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -67990,6 +68411,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -68051,6 +68476,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -68114,6 +68543,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -68175,6 +68608,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -68238,6 +68675,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -68264,6 +68705,10 @@ PrefabInstance:
     - target: {fileID: 3935663609771691699, guid: 57a09c6a3840c3c408093225c10e4a78, type: 3}
       propertyPath: m_Name
       value: TX Props_2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3935663609771691699, guid: 57a09c6a3840c3c408093225c10e4a78, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6695198156035901232, guid: 57a09c6a3840c3c408093225c10e4a78, type: 3}
       propertyPath: m_LocalPosition.x
@@ -68361,6 +68806,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -68570,6 +69019,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -68631,6 +69084,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -68704,7 +69161,7 @@ MonoBehaviour:
   - enemies:
     - enemyPrefab: {fileID: 4911211961146539880, guid: 8b6386746c7f4324c92c0af462e0b4d3, type: 3}
       spawnPoint: {fileID: 605584559}
-    - enemyPrefab: {fileID: 8721068390151009444, guid: eaad01b38790ca444806975dc387542d, type: 3}
+    - enemyPrefab: {fileID: 5171316184063994345, guid: f76d755f8dd34104ea1fdd4aedb17094, type: 3}
       spawnPoint: {fileID: 264414825}
   portal: {fileID: 0}
 --- !u!61 &1759004213
@@ -69267,6 +69724,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -69329,6 +69790,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TX Props_101
       objectReference: {fileID: 0}
+    - target: {fileID: 4421903538604778235, guid: 0b0a509a32eb57f439c5c4e9461b0271, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -69385,6 +69850,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -69460,6 +69929,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vase
       objectReference: {fileID: 0}
+    - target: {fileID: 3637391212135873242, guid: 5dc4ed0b62b50a84b898f6ddfa2e21c6, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -69522,6 +69995,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -69583,6 +70060,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -73337,6 +73818,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -73358,6 +73843,10 @@ PrefabInstance:
     - target: {fileID: 8882407825668606037, guid: d181a26c8bce7094095e75872d9e75a5, type: 3}
       propertyPath: m_Name
       value: TX Props_3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8882407825668606037, guid: d181a26c8bce7094095e75872d9e75a5, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8951085244290018611, guid: d181a26c8bce7094095e75872d9e75a5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -73455,6 +73944,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -73566,6 +74059,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -73633,11 +74130,72 @@ PrefabInstance:
       propertyPath: m_Name
       value: TX Props_82
       objectReference: {fileID: 0}
+    - target: {fileID: 7107912554528514227, guid: e674bd79f04d52841be1e60e45406163, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e674bd79f04d52841be1e60e45406163, type: 3}
+--- !u!1001 &2056206654
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 438277277415206361, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_Name
+      value: ManaNecklace
+      objectReference: {fileID: 0}
+    - target: {fileID: 550945325468816201, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 43.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 550945325468816201, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -59.54
+      objectReference: {fileID: 0}
+    - target: {fileID: 550945325468816201, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 550945325468816201, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 550945325468816201, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 550945325468816201, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 550945325468816201, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 550945325468816201, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 550945325468816201, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 550945325468816201, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a8134328c5d5b4f4b82993eed7ae9511, type: 3}
 --- !u!1001 &2062539185
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -73689,6 +74247,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -73752,6 +74314,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -73813,6 +74379,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -73907,6 +74477,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -73969,6 +74543,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikeTrap
       objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -74030,6 +74608,10 @@ PrefabInstance:
     - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
       propertyPath: m_Name
       value: SpikeTrap
+      objectReference: {fileID: 0}
+    - target: {fileID: 8134487576601626693, guid: a412198cb8c6afa41a8cf9e60f66523a, type: 3}
+      propertyPath: m_Layer
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -74134,3 +74716,5 @@ SceneRoots:
   - {fileID: 1158268573}
   - {fileID: 35029845}
   - {fileID: 1436330043}
+  - {fileID: 2056206654}
+  - {fileID: 142008332}

@@ -7,14 +7,14 @@ public class ManaNecklace : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
-        if (isPurchased || !collision.CompareTag("Player"))
+        PlayerStatus playerStatus = collision.GetComponent<PlayerStatus>();
+        GoldManager goldManager = collision.GetComponent<GoldManager>();
+
+        if (isPurchased || !collision.CompareTag("Player") || playerStatus.ManaRegen)
             return;
 
         if (!Input.GetKeyDown(KeyCode.F))
             return;
-
-        PlayerStatus playerStatus = collision.GetComponent<PlayerStatus>();
-        GoldManager goldManager = collision.GetComponent<GoldManager>();
 
         if (playerStatus == null || goldManager == null)
             return;

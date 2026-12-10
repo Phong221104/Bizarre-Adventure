@@ -3,6 +3,7 @@ using UnityEngine;
 public class WeaponPickup : MonoBehaviour
 {
     [SerializeField] private Weapon.WeaponID weaponID;
+    public Weapon.WeaponID WeaponID => weaponID;
 
     private void OnTriggerStay2D(Collider2D collision)
     {

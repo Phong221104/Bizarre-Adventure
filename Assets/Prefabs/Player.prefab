@@ -542,6 +542,7 @@ MonoBehaviour:
   maxHealth: 5
   currentHealth: 0
   baseMaxHealth: 5
+  maxedHealth: 0
   maxArmor: 5
   currentArmor: 0
   armorRegenerationDelay: 7
@@ -1052,7 +1053,7 @@ MonoBehaviour:
   have: 0
   pickupPrefab: {fileID: 6377799771184202446, guid: 609a848b52eb79145ab3f0b5c7f8ccce, type: 3}
   bulletPrefab: {fileID: 8814860256453338988, guid: 54aa0b7b27956734fa1a3eab4ec5af61, type: 3}
-  fireRate: 1
+  fireRate: 0.8
   manaCost: 4
   firePointRight: {fileID: 5930149934974209403}
   firePointLeft: {fileID: 2513173868800396579}
@@ -1308,7 +1309,7 @@ MonoBehaviour:
   have: 0
   pickupPrefab: {fileID: 868201142502720516, guid: f498ed80f86245c408bd5cabd64abe8e, type: 3}
   bulletPrefab: {fileID: 8814860256453338988, guid: 54aa0b7b27956734fa1a3eab4ec5af61, type: 3}
-  fireRate: 1
+  fireRate: 1.2
   manaCost: 6
   firePointRight: {fileID: 3055726961726270428}
   firePointLeft: {fileID: 7729467858189572463}

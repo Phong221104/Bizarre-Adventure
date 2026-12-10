@@ -194,7 +194,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
   speed: 16
   lifeTime: 0.5
-  damage: 55
+  damage: 30
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 128

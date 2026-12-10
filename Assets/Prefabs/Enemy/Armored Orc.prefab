@@ -228,11 +228,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   target: {fileID: 0}
   attackPoint: {fileID: 4992808733767710681}
-  moveSpeed: 5
+  moveSpeed: 5.4
   attackRange: 1.2
   nextWaypointDistance: 0.3
   idleMinTime: 0.8
-  idleMaxTime: 2
+  idleMaxTime: 1.4
   attackRadius: 0.6
   damage: 1
   playerLayer:
@@ -252,7 +252,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a35001de0a389a4ca46af3416108fe0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxHealth: 400
+  maxHealth: 600
   contactDamage: 1
   currentHealth: 0
   isDead: 0
@@ -275,6 +275,11 @@ MonoBehaviour:
   manaPrefab: {fileID: 8950942046715477435, guid: 2c54f6002a73e56419624d51f9424806, type: 3}
   oneManaChance: 45
   twoManaChance: 20
+  possibleItemDrops:
+  - itemPrefab: {fileID: 6377799771184202446, guid: 609a848b52eb79145ab3f0b5c7f8ccce, type: 3}
+    dropWeight: 5
+  totalDropWeight: 100
+  canDropMultipleItems: 0
 --- !u!1 &4825995336635753694
 GameObject:
   m_ObjectHideFlags: 0

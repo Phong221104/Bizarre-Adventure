@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3139592470835557733}
   - component: {fileID: 5322228121000636839}
   - component: {fileID: 3380758565131716965}
+  - component: {fileID: 6789958553824705538}
   m_Layer: 0
   m_Name: ShotgunPickUp
   m_TagString: Untagged
@@ -29,9 +30,10 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 531773694118235245}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &3139592470835557733
@@ -136,7 +138,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -152,3 +154,170 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 2.3096085, y: 0.738724}
   m_EdgeRadius: 0
+--- !u!114 &6789958553824705538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 868201142502720516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: afcbc4442b4de1b43a747445431b537e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponInfoPanel
+  panelRoot: {fileID: 5231930411118340549}
+  weaponNameText: {fileID: 0}
+  priceText: {fileID: 4341509719366213305}
+  fireRateText: {fileID: 8650892769486807022}
+  manaCostText: {fileID: 6717960418748219776}
+  weaponID: 0
+  isFreePickup: 1
+--- !u!1001 &1356781342562052557
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6204443075431042223}
+    m_Modifications:
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6297949966227954967, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6507645989448073224, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_Name
+      value: WeaponInfoPanel
+      objectReference: {fileID: 0}
+    - target: {fileID: 6507645989448073224, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+--- !u!224 &531773694118235245 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1564292966277277088, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+  m_PrefabInstance: {fileID: 1356781342562052557}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &4341509719366213305 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3356419116074497908, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+  m_PrefabInstance: {fileID: 1356781342562052557}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &5231930411118340549 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6507645989448073224, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+  m_PrefabInstance: {fileID: 1356781342562052557}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6717960418748219776 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5759747789547808845, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+  m_PrefabInstance: {fileID: 1356781342562052557}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!114 &8650892769486807022 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7699576820488238627, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+  m_PrefabInstance: {fileID: 1356781342562052557}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI

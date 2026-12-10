@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5d08fb927cc92f479e9669c1a0358dc, type: 3}
+  m_Name: RulerDialogue_4
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogueData
+  npcName: "Ng\u01B0\u1EDDi canh gi\u1EEF lu\u1EADt l\u1EC7"
+  npcPortrait: {fileID: -5908238798454654921, guid: 1bc0f5da0b2e0944da1f4d12d2a16463, type: 3}
+  dialogueLines:
+  - "Cu\u1ED1i c\xF9ng ng\u01B0\u01A1i c\u0169ng t\u1EDBi \u0111\u01B0\u1EE3c \u0111\xE2y."
+  - "\u1EDE cu\u1ED1i h\u1EA7m ng\u1EE5c n\xE0y ch\xEDnh l\xE0 k\u1EBB \u0111\xE3
+    k\xE9o c\xE1c ng\u01B0\u01A1i v\xE0o m\u1EDB h\u1ED7n \u0111\u1ED9n n\xE0y."
+  - "Mu\u1ED1n tho\xE1t kh\u1ECFi \u0111\xE2y, c\xE1ch duy nh\u1EA5t l\xE0 h\u1EA1
+    g\u1EE5c h\u1EAFn, khi \u0111\xF3 h\u1EA7m ng\u1EE5c n\xE0y c\u0169ng s\u1EBD
+    tan bi\u1EBFn theo."
+  - "Ch\xFAc may m\u1EAFn."
+  typingSpeed: 0.05
+  voiceSound: {fileID: 0}
+  voicePitch: 1
+  autoProgressLines: 
+  autoProgressDelay: 1.5

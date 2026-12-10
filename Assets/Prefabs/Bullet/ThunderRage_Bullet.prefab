@@ -96,7 +96,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   speed: 0
   lifeTime: 0.15
-  damage: 60
+  damage: 50
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 0
   hitEffectPrefab: {fileID: 0}
   hitEffectLifeTime: 0
 --- !u!50 &2140049514321879401

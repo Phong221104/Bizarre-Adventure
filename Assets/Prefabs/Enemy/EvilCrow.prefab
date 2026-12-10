@@ -276,7 +276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 916da1611b8c69e4586b3f3142486015, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  maxHealth: 500
+  maxHealth: 600
   contactDamage: 1
   currentHealth: 0
   isDead: 0
@@ -299,6 +299,9 @@ MonoBehaviour:
   manaPrefab: {fileID: 8950942046715477435, guid: 2c54f6002a73e56419624d51f9424806, type: 3}
   oneManaChance: 55
   twoManaChance: 30
+  possibleItemDrops: []
+  totalDropWeight: 100
+  canDropMultipleItems: 0
 --- !u!1001 &7641976532830152030
 PrefabInstance:
   m_ObjectHideFlags: 0

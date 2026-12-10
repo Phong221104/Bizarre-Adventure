@@ -478,7 +478,7 @@ GameObject:
   - component: {fileID: 222166881}
   - component: {fileID: 222166880}
   m_Layer: 5
-  m_Name: ContinueConfirm
+  m_Name: Confirm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -525,8 +525,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "B\u1EA1n c\xF3 \u0111\u1ED3ng \xFD b\u1EAFt \u0111\u1EA7u m\xE0n ch\u01A1i
-    m\u1EDBi kh\xF4ng?"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 69d5cad729fefb54fbb6b74f6f7c1212, type: 2}
   m_sharedMaterial: {fileID: 8099658788369394309, guid: 69d5cad729fefb54fbb6b74f6f7c1212, type: 2}
@@ -3350,6 +3349,71 @@ MonoBehaviour:
   slotIndex: 1
   progressRoot: {fileID: 1083817781}
   progressText: {fileID: 609189105}
+--- !u!1001 &4401586432513612403
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4781833797127508538, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4781833797127508538, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4781833797127508538, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4781833797127508538, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4781833797127508538, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4781833797127508538, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4781833797127508538, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4781833797127508538, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4781833797127508538, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4781833797127508538, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5361609046535453857, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: m_Name
+      value: AudioManager
+      objectReference: {fileID: 0}
+    - target: {fileID: 6649023628880219614, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: audioMixer
+      value: 
+      objectReference: {fileID: 24100000, guid: c5d93429512403942b3c913ac4a9646a, type: 2}
+    - target: {fileID: 6649023628880219614, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
+      propertyPath: defaultMusicVolume
+      value: 0.5
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3d903563ac2a3a0409f6603ab6e7ef58, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3358,3 +3422,4 @@ SceneRoots:
   - {fileID: 6495322}
   - {fileID: 145923268}
   - {fileID: 918078360}
+  - {fileID: 4401586432513612403}
