@@ -150,6 +150,7 @@ public class GameFlowManager : MonoBehaviour
 
     private void ApplySave(SaveData data)
     {
+        Debug.Log("ApplySave đã được gọi");
         GameObject player = Player.Instance.gameObject;
 
         player.GetComponent<PlayerStatus>()
@@ -171,7 +172,29 @@ public class GameFlowManager : MonoBehaviour
 
         owned.RestoreSlots(holder, data.slot1WeaponID, data.slot2WeaponID);
 
-        FindAnyObjectByType<CompanionManager>()?.RestoreOwned(data.ownedCompanions);
+
+        CompanionManager companionManager =
+            FindAnyObjectByType<CompanionManager>();
+
+        Debug.Log("CompanionManager tìm thấy: " + companionManager);
+
+        if (companionManager != null)
+        {
+            companionManager.RestoreOwned(data.ownedCompanions);
+        }
+
+        //FindAnyObjectByType<CompanionManager>()?.RestoreOwned(data.ownedCompanions);
+    }
+
+    public void GoToLevel(string sceneName)
+    {
+        Time.timeScale = 1f;
+
+        pendingData = SaveManager.Capture(); // chụp khi scene cũ còn tồn tại
+        applyPending = true;
+        skipSaveOnce = false;                // vẫn auto-save ở màn mới
+
+        SceneManager.LoadScene(sceneName);
     }
 
     // ================= Game Over / Victory =================

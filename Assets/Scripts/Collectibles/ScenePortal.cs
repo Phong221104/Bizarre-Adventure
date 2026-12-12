@@ -1,18 +1,24 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class ScenePortal : MonoBehaviour
 {
     [SerializeField] private string targetSceneName;
+    private bool used;
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.CompareTag("Player"))
+        if (used || !collision.CompareTag("Player"))
             return;
 
         if (string.IsNullOrEmpty(targetSceneName))
             return;
 
-        SceneManager.LoadScene(targetSceneName);
+        used = true;
+
+        if (GameFlowManager.Instance != null)
+            GameFlowManager.Instance.GoToLevel(targetSceneName);
+        else
+            SceneManager.LoadScene(targetSceneName);
     }
 }

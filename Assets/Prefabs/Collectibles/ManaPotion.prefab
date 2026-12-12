@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8279217407081725258}
   - component: {fileID: 5518255813029744018}
   - component: {fileID: 1506291332371298375}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: ManaPotion
   m_TagString: Untagged
   m_Icon: {fileID: 0}

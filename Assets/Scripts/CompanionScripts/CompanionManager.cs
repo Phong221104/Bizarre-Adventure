@@ -22,6 +22,12 @@ public class CompanionManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
+    private void Start()
+    {
+        BindPositionsToPlayer();
+        SpawnOwnedCompanions();
+    }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         for (int i = 0; i < activeCompanions.Length; i++)
@@ -124,7 +130,8 @@ public class CompanionManager : MonoBehaviour
 
         for (int i = 0; i < ownedCompanions.Length && i < owned.Length; i++)
             ownedCompanions[i] = owned[i];
-
+        Debug.Log("RestoreOwned được gọi");
+        BindPositionsToPlayer();
         SpawnOwnedCompanions();   // idempotent — SpawnCompanion tự hủy bản cũ
     }
 

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2495394803901777364}
   - component: {fileID: 4905723415321171639}
   - component: {fileID: 5287970608051981533}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: WIndCloak
   m_TagString: Untagged
   m_Icon: {fileID: 0}

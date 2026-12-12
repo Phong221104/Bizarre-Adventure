@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1231300741340056030}
   - component: {fileID: 1078946271714067495}
   - component: {fileID: 5415322320984823670}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: ManaNecklace
   m_TagString: Untagged
   m_Icon: {fileID: 0}

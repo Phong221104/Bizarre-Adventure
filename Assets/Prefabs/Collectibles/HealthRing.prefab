@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7973734923110653593}
   - component: {fileID: 3605194155582986315}
   - component: {fileID: 1224485892270865470}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: HealthRing
   m_TagString: Untagged
   m_Icon: {fileID: 0}

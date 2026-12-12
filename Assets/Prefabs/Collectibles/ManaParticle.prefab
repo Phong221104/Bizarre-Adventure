@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 3222120917516821583}
   - component: {fileID: 2923172362649163938}
   - component: {fileID: 2521923048296752106}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: ManaParticle
   m_TagString: Untagged
   m_Icon: {fileID: 0}

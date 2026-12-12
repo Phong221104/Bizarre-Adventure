@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 723314904128350246}
   - component: {fileID: 645588023051874042}
   - component: {fileID: 3915328930486273503}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: TX Props_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}

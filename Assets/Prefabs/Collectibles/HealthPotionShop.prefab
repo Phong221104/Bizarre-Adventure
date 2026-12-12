@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4276059401593259336}
   - component: {fileID: 7667835455724023124}
   - component: {fileID: 1236712765349313821}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: HealthPotionShop
   m_TagString: Untagged
   m_Icon: {fileID: 0}

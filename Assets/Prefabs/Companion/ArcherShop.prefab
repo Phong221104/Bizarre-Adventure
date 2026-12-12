@@ -201,7 +201,7 @@ MonoBehaviour:
   lockedUntilBossDeath: 0
   requiredBoss: {fileID: 0}
   shopScriptToEnable: {fileID: 7456155707123577974}
-  interactTextToEnable: {fileID: 0}
+  interactTextToEnable: {fileID: 7625777201138822393}
   pauseGameDuringDialogue: 1
   npcSprite: {fileID: 0}
   flipSpriteWhenPlayerIsLeft: 1
@@ -469,5 +469,10 @@ PrefabInstance:
 --- !u!224 &6696408078049950154 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1914353287709738285, guid: e28031729c8edb84c93ac2cd2df07e54, type: 3}
+  m_PrefabInstance: {fileID: 5079864146169920743}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7625777201138822393 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3434978163683594270, guid: e28031729c8edb84c93ac2cd2df07e54, type: 3}
   m_PrefabInstance: {fileID: 5079864146169920743}
   m_PrefabAsset: {fileID: 0}
