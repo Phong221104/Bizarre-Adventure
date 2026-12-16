@@ -228,16 +228,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThornSlimeAI
   target: {fileID: 0}
   thornProjectilePrefab: {fileID: 882471662869182007, guid: 9be6dcd6f6443db4a804fd48ef27ea06, type: 3}
-  walkSpeed: 3.2
-  jumpSpeed: 4
+  walkSpeed: 3.8
+  jumpSpeed: 4.2
   jumpDistance: 9
   attackDistance: 6
   minWalkTime: 0.8
   maxWalkTime: 1.6
-  minIdleTime: 1
-  maxIdleTime: 2.5
+  minIdleTime: 0.8
+  maxIdleTime: 1.2
   jumpDuration: 2
   bodyCollider: {fileID: 0}
+  bulletPrefab: {fileID: 3402098666529411153, guid: d2572037f01d0fc4a864d11b72655552, type: 3}
+  bulletCount: 6
+  bulletSpawnRadius: 0.5
   attackTimeout: 1.4
   projectileInterval: 0.5
   projectileCount: 3
@@ -369,6 +372,18 @@ PrefabInstance:
       value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 455609305198382108, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 455609305198382108, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 455609305198382108, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8
+      objectReference: {fileID: 0}
+    - target: {fileID: 455609305198382108, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -416,9 +431,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5160987356531372244, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
+      propertyPath: barOffset.y
+      value: -0.35
+      objectReference: {fileID: 0}
     - target: {fileID: 7812735262002027444, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
       propertyPath: m_Name
       value: EnemyHealthBar
+      objectReference: {fileID: 0}
+    - target: {fileID: 7812735262002027444, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

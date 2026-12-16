@@ -57,6 +57,13 @@ public class Weapon : MonoBehaviour
     [SerializeField] private float returnDelay;
     [SerializeField] private float returnDuration;
 
+    [Header("Out Of Mana")]
+    [SerializeField] private GameObject noManaSlashPrefab;
+    [SerializeField] private float noManaCooldown = 1f;
+    [SerializeField] private float noManaOffset = 0.8f;
+
+    private float nextNoManaTime;
+
     [SerializeField] private Camera cam;
     [SerializeField] private Rigidbody2D rb;
 
@@ -165,6 +172,8 @@ public class Weapon : MonoBehaviour
 
     private void Update()
     {
+        if (LoadingScreen.IsLoading)
+            return;
         if (cam == null)
         {
             cam = Camera.main;
@@ -253,8 +262,14 @@ public class Weapon : MonoBehaviour
             if (isSwinging || meleeSprite == null)
                 return;
 
-            if (playerStatus == null || !playerStatus.UseMana(manaCost))
+            if (playerStatus == null)
                 return;
+
+            if (!playerStatus.UseMana(manaCost))
+            {
+                NoManaAttack();
+                return;
+            }
 
             nextFireTime =
                 Time.time + 1f / fireRate;
@@ -276,8 +291,14 @@ public class Weapon : MonoBehaviour
             BulletPoolManager.Instance == null)
             return;
 
-        if (playerStatus == null || !playerStatus.UseMana(manaCost))
+        if (playerStatus == null)
             return;
+
+        if (!playerStatus.UseMana(manaCost))
+        {
+            NoManaAttack();
+            return;
+        }
 
         nextFireTime =
             Time.time + 1f / fireRate;
@@ -493,6 +514,26 @@ public class Weapon : MonoBehaviour
                 rotation
             );
         }
+    }
+
+    private void NoManaAttack()
+    {
+        if (noManaSlashPrefab == null || Time.time < nextNoManaTime)
+            return;
+
+        nextNoManaTime = Time.time + noManaCooldown;
+
+        Vector3 position = transform.position + transform.right * noManaOffset;
+        GameObject slash = Instantiate(noManaSlashPrefab, position, transform.rotation);
+
+        if (IsFacingLeft())
+        {
+            Vector3 scale = slash.transform.localScale;
+            scale.y *= -1f;
+            slash.transform.localScale = scale;
+        }
+
+        AudioManager.Instance?.PlayShoot();
     }
 
     private void StartRecoil()

@@ -1,8 +1,9 @@
 using UnityEngine;
 
-public class HealthPotionShop : MonoBehaviour
+public class HealthPotionShop : MonoBehaviour, IShopItem
 {
     [SerializeField] private int price;
+    public int Price => price;
     private bool isPurchased;
 
     private void OnTriggerStay2D(Collider2D collision)

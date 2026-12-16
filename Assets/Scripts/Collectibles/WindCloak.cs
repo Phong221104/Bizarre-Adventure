@@ -1,8 +1,9 @@
 using UnityEngine;
 
-public class WindCloak : MonoBehaviour
+public class WindCloak : MonoBehaviour, IShopItem
 {
     [SerializeField] private int price;
+    public int Price => price;
     private bool isPurchased;
 
     private void OnTriggerStay2D(Collider2D collision)

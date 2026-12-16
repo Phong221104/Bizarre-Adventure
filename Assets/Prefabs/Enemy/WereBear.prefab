@@ -306,7 +306,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   slamPoint: {fileID: 5776536194868370345}
   spikePrefab: {fileID: 5549592107897152460, guid: bec0d7274eb709a4a894dd297e494b18, type: 3}
-  walkSpeed: 4.6
+  walkSpeed: 5.2
   nextWaypointDistance: 0.3
   attackRange: 3
   slamDelay: 0.42
@@ -354,8 +354,6 @@ MonoBehaviour:
   oneManaChance: 55
   twoManaChance: 30
   possibleItemDrops:
-  - itemPrefab: {fileID: 3882374537249001706, guid: cbcbd4e1563ad7448b8377053fe66b70, type: 3}
-    dropWeight: 10
   - itemPrefab: {fileID: 8151524334490256295, guid: 7c5a734676b069d499d5f3d85127156e, type: 3}
     dropWeight: 5
   totalDropWeight: 100
@@ -399,6 +397,18 @@ PrefabInstance:
     - target: {fileID: 455609305198382108, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
       propertyPath: m_SizeDelta.y
       value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 455609305198382108, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.8333333
+      objectReference: {fileID: 0}
+    - target: {fileID: 455609305198382108, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.8333333
+      objectReference: {fileID: 0}
+    - target: {fileID: 455609305198382108, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.8333333
       objectReference: {fileID: 0}
     - target: {fileID: 455609305198382108, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
       propertyPath: m_LocalPosition.x

@@ -130,6 +130,8 @@ public class EnemyRoom : MonoBehaviour
         if (portal != null)
             portal.SetActive(true);
 
+        if (TryGetComponent(out BossReinforcementSpawner spawner))
+            spawner.HandleRoomCleared();
         OnRoomCleared?.Invoke();
         OnAnyRoomCleared?.Invoke();
     }

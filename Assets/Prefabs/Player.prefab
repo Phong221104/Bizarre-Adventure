@@ -161,6 +161,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &106182237954258311
@@ -551,7 +554,7 @@ MonoBehaviour:
   invincibleTime: 0.5
   maxMana: 300
   currentMana: 0
-  manaRegenerationInterval: 5
+  manaRegenerationInterval: 4
   manaRegenerationAmount: 10
   SpeedBuff: 0
   baseSpeed: 4
@@ -719,6 +722,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 1
   returnDuration: 0.15
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &1415678858706437185
@@ -882,6 +888,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &1780221091185021595
@@ -1076,6 +1085,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &2136450488553571317
@@ -1332,6 +1344,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &2505665062643888586
@@ -1644,6 +1659,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &2956747565907075586
@@ -1807,6 +1825,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &3044994580021710188
@@ -2123,6 +2144,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &4203474334277405049
@@ -2286,6 +2310,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &4280375290373457586
@@ -2390,6 +2417,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0.5
   returnDuration: 0.15
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &4972399426324709970
@@ -2553,6 +2583,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &5019147313605314464
@@ -2657,6 +2690,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0.5
   returnDuration: 0.15
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &5161601439182676964
@@ -2820,6 +2856,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &5212958493801562455
@@ -3570,6 +3609,9 @@ MonoBehaviour:
   endPauseDuration: 0
   returnDelay: 0
   returnDuration: 0
+  noManaSlashPrefab: {fileID: 6620710917743083450, guid: ee9021619e6db8342a299d0d8e8a56ab, type: 3}
+  noManaCooldown: 1
+  noManaOffset: 0
   cam: {fileID: 0}
   rb: {fileID: 0}
 --- !u!1 &7529542355935810204

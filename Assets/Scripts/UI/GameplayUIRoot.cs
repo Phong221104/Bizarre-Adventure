@@ -86,6 +86,7 @@ public class GameplayUIRoot : MonoBehaviour
 
     public void ClosePauseMenu()
     {
+        AudioManager.Instance?.PlayButtonClick();
         if (pauseMenu == null)
         {
             return;

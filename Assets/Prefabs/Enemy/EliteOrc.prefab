@@ -276,8 +276,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   attackHitbox: {fileID: 5021579881835414879}
   spinHitbox: {fileID: 5911143129730925211}
-  walkSpeed: 3.8
-  spinSpeed: 5.2
+  walkSpeed: 4.2
+  spinSpeed: 5.5
   nextWaypointDistance: 0.3
   attackRange: 2
   attackWindup: 0.17
@@ -327,6 +327,11 @@ MonoBehaviour:
   manaPrefab: {fileID: 8950942046715477435, guid: 2c54f6002a73e56419624d51f9424806, type: 3}
   oneManaChance: 60
   twoManaChance: 40
+  possibleItemDrops:
+  - itemPrefab: {fileID: 8151524334490256295, guid: 7c5a734676b069d499d5f3d85127156e, type: 3}
+    dropWeight: 100
+  totalDropWeight: 100
+  canDropMultipleItems: 0
 --- !u!1 &5021579881835414879
 GameObject:
   m_ObjectHideFlags: 0

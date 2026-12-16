@@ -121,6 +121,11 @@ public abstract class EnemyHealth : MonoBehaviour
         }
     }
 
+    protected void RaiseDeath()
+    {
+        OnDeath?.Invoke();
+    }
+
     protected virtual void OnCollisionEnter2D(Collision2D collision)
     {
         if (!collision.gameObject.CompareTag("Player"))

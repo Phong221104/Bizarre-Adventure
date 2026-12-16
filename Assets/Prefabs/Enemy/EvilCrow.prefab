@@ -297,7 +297,7 @@ MonoBehaviour:
   minGoldDrop: 2
   maxGoldDrop: 5
   manaPrefab: {fileID: 8950942046715477435, guid: 2c54f6002a73e56419624d51f9424806, type: 3}
-  oneManaChance: 55
+  oneManaChance: 65
   twoManaChance: 30
   possibleItemDrops: []
   totalDropWeight: 100

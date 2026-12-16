@@ -15,8 +15,11 @@ public class MainMenuUI : MonoBehaviour
 
     private const string NewGameText = "Bạn có đồng ý bắt đầu màn chơi mới không?";
     private const string ContinueText = "Vào màn chơi đã lưu này?";
+    private const string DeleteText = "Bạn có chắc chắn muốn xóa dữ liệu chơi này không?";
 
-    private int pendingSlot = -1;   // -1 = confirm cho Chơi mới
+    private enum ConfirmMode { NewGame, Continue, Delete }
+    private ConfirmMode mode;
+    private int pendingSlot = -1;
 
     private void Start()
     {
@@ -43,7 +46,13 @@ public class MainMenuUI : MonoBehaviour
             slot.Refresh();
     }
 
-    // Gắn vào nút Tiếp tục
+    private void ShowMainButtons()
+    {
+        continueButton.SetActive(AnySaveExists());
+        playButton.SetActive(true);
+        exitButton.SetActive(true);
+    }
+
     public void OnContinuePressed()
     {
         AudioManager.Instance?.PlayButtonClick();
@@ -57,7 +66,14 @@ public class MainMenuUI : MonoBehaviour
         confirmPanel.SetActive(false);
     }
 
-    // Gắn vào nút Chơi mới
+    public void OnBackPressed()
+    {
+        AudioManager.Instance?.PlayButtonClick();
+        saveSlotPanel.SetActive(false);
+        confirmPanel.SetActive(false);
+        ShowMainButtons();
+    }
+
     public void OnPlayPressed()
     {
         AudioManager.Instance?.PlayButtonClick();
@@ -67,6 +83,7 @@ public class MainMenuUI : MonoBehaviour
             return;
         }
 
+        mode = ConfirmMode.NewGame;
         pendingSlot = -1;
         confirmText.text = NewGameText;
         confirmPanel.SetActive(true);
@@ -75,51 +92,73 @@ public class MainMenuUI : MonoBehaviour
         continueButton.SetActive(false);
     }
 
-    // SaveSlotButton gọi lên
     public void OnSlotClicked(int slotIndex)
     {
         AudioManager.Instance?.PlayButtonClick();
-        if (!SaveManager.Instance.HasData(slotIndex)) return;   // slot trống: không làm gì
+        if (!SaveManager.Instance.HasData(slotIndex)) return;   // slot trống: Không làm gì
 
+        mode = ConfirmMode.Continue;
         pendingSlot = slotIndex;
         saveSlotPanel.SetActive(false);
-        confirmPanel.SetActive(true);
         confirmText.text = ContinueText;
         confirmPanel.SetActive(true);
     }
 
-    // Gắn vào nút Đồng ý
+    public void OnDeleteClicked(int slotIndex)
+    {
+        AudioManager.Instance?.PlayButtonClick();
+        if (!SaveManager.Instance.HasData(slotIndex)) return;
+
+        mode = ConfirmMode.Delete;
+        pendingSlot = slotIndex;
+        saveSlotPanel.SetActive(false);
+        confirmText.text = DeleteText;
+        confirmPanel.SetActive(true);
+    }
+
     public void OnConfirmYes()
     {
         AudioManager.Instance?.PlayButtonClick();
+
+        if (mode == ConfirmMode.Delete)
+        {
+            SaveManager.Instance.Delete(pendingSlot);
+            pendingSlot = -1;
+            confirmPanel.SetActive(false);
+            RefreshSlots();
+
+            if (AnySaveExists())
+                saveSlotPanel.SetActive(true);      // còn save: Quay lại danh sách slot
+            else
+                ShowMainButtons();                  // hết save: Về main menu
+            return;
+        }
+
         confirmPanel.SetActive(false);
         saveSlotPanel.SetActive(false);
 
-        if (pendingSlot >= 0)
+        if (mode == ConfirmMode.Continue)
             GameFlowManager.Instance.ContinueFromSlot(pendingSlot);
         else
             GameFlowManager.Instance.StartNewGame();
     }
 
-    // Gắn vào nút Không — slot context thì SaveSlot vẫn mở sẵn nên tự quay lại
     public void OnConfirmNo()
     {
         AudioManager.Instance?.PlayButtonClick();
         confirmPanel.SetActive(false);
 
-        if (pendingSlot >= 0)
+        if (mode == ConfirmMode.Continue || mode == ConfirmMode.Delete)
         {
+            pendingSlot = -1;
             saveSlotPanel.SetActive(true);
         }
         else
         {
-            continueButton.SetActive(AnySaveExists());
-            playButton.SetActive(true);
-            exitButton.SetActive(true);
+            ShowMainButtons();
         }
     }
 
-    // Gắn vào nút Thoát
     public void OnExitPressed()
     {
         AudioManager.Instance?.PlayButtonClick();

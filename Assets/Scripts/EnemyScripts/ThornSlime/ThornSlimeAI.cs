@@ -26,6 +26,11 @@ public class ThornSlimeAI : MonoBehaviour
     [SerializeField] private float jumpDuration = 1.5f;
     [SerializeField] private Collider2D bodyCollider;
 
+    [Header("Jump Burst")]
+    [SerializeField] private ThornSlimeBullet bulletPrefab;
+    [SerializeField] private int bulletCount = 6;
+    [SerializeField] private float bulletSpawnRadius = 0.5f;
+
     [Header("Attack")]
     [Tooltip("Timeout an toàn cho Attack. Phải > thời gian event + 1s bắn gai.")]
     [SerializeField] private float attackTimeout = 4f;
@@ -351,6 +356,8 @@ public class ThornSlimeAI : MonoBehaviour
     public void CancelJumpAnimation()
     {
         if (!isJumping) return;
+
+        SpawnBulletRing();
         ForceEndAction();
     }
 
@@ -402,6 +409,23 @@ public class ThornSlimeAI : MonoBehaviour
             return;
 
         Instantiate(thornProjectilePrefab, target.position, Quaternion.identity);
+    }
+
+    private void SpawnBulletRing()
+    {
+        if (bulletPrefab == null || bulletCount <= 0) return;
+
+        float angleStep = 360f / bulletCount;
+
+        for (int i = 0; i < bulletCount; i++)
+        {
+            float angle = i * angleStep * Mathf.Deg2Rad;
+            Vector2 direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            Vector2 spawnPosition = (Vector2)transform.position + direction * bulletSpawnRadius;
+
+            ThornSlimeBullet bullet = Instantiate(bulletPrefab, spawnPosition, Quaternion.identity);
+            bullet.Launch(direction);
+        }
     }
 
     public void FinishAttack()

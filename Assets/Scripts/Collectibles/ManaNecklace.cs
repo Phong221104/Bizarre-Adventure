@@ -1,9 +1,11 @@
 using UnityEngine;
 
-public class ManaNecklace : MonoBehaviour
+public class ManaNecklace : MonoBehaviour, IShopItem
 {
     [SerializeField] private int price;
+    public int Price => price;
     private bool isPurchased;
+
 
     private void OnTriggerStay2D(Collider2D collision)
     {

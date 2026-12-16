@@ -44,6 +44,13 @@ public class AudioManager : MonoBehaviour
 
     private const string MainMenuSceneName = "Main Menu";
 
+    private const string MusicMutedKey = "MusicMuted";
+    private const string SFXMutedKey = "SFXMuted";
+
+    public static bool IsMusicMuted => PlayerPrefs.GetInt(MusicMutedKey, 0) == 1;
+    public static bool IsSFXMuted => PlayerPrefs.GetInt(SFXMutedKey, 0) == 1;
+
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -57,6 +64,7 @@ public class AudioManager : MonoBehaviour
 
         ConfigureAudioSources();
         LoadSavedVolumes();
+        ApplyMute();
     }
 
     private void OnEnable()
@@ -304,6 +312,26 @@ public class AudioManager : MonoBehaviour
 
         SetMixerVolume(musicVolumeParameter, musicVolume);
         SetMixerVolume(sfxVolumeParameter, sfxVolume);
+    }
+
+    public void ToggleMusic()
+    {
+        PlayerPrefs.SetInt(MusicMutedKey, IsMusicMuted ? 0 : 1);
+        PlayerPrefs.Save();
+        ApplyMute();
+    }
+
+    public void ToggleSFX()
+    {
+        PlayerPrefs.SetInt(SFXMutedKey, IsSFXMuted ? 0 : 1);
+        PlayerPrefs.Save();
+        ApplyMute();
+    }
+
+    private void ApplyMute()
+    {
+        if (musicSource != null) musicSource.mute = IsMusicMuted;
+        if (sfxSource != null) sfxSource.mute = IsSFXMuted;
     }
 
     private float GetSavedMusicVolume()

@@ -102,7 +102,7 @@ public class WeaponInfoPanel : MonoBehaviour
                 fireRateText.text =
                     "Fire rate: " + weapon.FireRate.ToString("0.##");
             else
-                fireRateText.text = "Fire rate: -";
+                fireRateText.text = "Tốc độ bắn: -";
         }
 
         if (manaCostText != null)

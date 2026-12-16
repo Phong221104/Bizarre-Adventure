@@ -193,7 +193,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0644cb43a41b2f4cacae1cad2b8e971, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  speed: 16
+  speed: 18
   lifeTime: 3
   damage: 45
   obstacleLayer:

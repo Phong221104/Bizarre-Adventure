@@ -14,6 +14,7 @@ public class EliteOrcHealth : EnemyHealth
     {
         if (isDead) return;
         isDead = true;
+        RaiseDeath();
         ai.Die();
         foreach (var c in GetComponents<Collider2D>()) c.enabled = false;
         Destroy(gameObject, 3f);

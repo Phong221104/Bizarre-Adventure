@@ -207,6 +207,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   damage: 2
-  speed: 14
+  speed: 18
   lifeTime: 1.6
   target: {fileID: 0}

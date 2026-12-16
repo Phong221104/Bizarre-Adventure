@@ -401,6 +401,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5160987356531372244, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
+      propertyPath: barOffset.y
+      value: -0.8
+      objectReference: {fileID: 0}
     - target: {fileID: 7812735262002027444, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
       propertyPath: m_Name
       value: EnemyHealthBar

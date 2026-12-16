@@ -259,7 +259,7 @@ MonoBehaviour:
   minGoldDrop: 1
   maxGoldDrop: 3
   manaPrefab: {fileID: 8950942046715477435, guid: 2c54f6002a73e56419624d51f9424806, type: 3}
-  oneManaChance: 45
+  oneManaChance: 65
   twoManaChance: 20
   possibleItemDrops: []
   totalDropWeight: 100
@@ -351,6 +351,10 @@ PrefabInstance:
     - target: {fileID: 455609305198382108, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5160987356531372244, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
+      propertyPath: barOffset.y
+      value: -0.7
       objectReference: {fileID: 0}
     - target: {fileID: 7812735262002027444, guid: 3043597608b2fdd43b4a691e9082f20a, type: 3}
       propertyPath: m_Name

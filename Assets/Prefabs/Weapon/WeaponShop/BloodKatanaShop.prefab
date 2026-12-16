@@ -262,6 +262,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6297949966227954967, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6507645989448073224, guid: e75572a2d7e0f3c449c896a4fde7a46c, type: 3}
       propertyPath: m_Name
       value: WeaponInfoPanel

@@ -194,7 +194,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   damage: 1
-  speed: 12
+  speed: 16
   lifeTime: 5
   target: {fileID: 0}
   hitEffect: {fileID: 2389497922614263780, guid: f7b2c9caeca30514ca0ed8156cdd0339, type: 3}
